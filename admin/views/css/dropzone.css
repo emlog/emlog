@@ -178,7 +178,18 @@
     border: 2px dashed #d1d5db;
     border-radius: 6px;
     background: white;
-    padding: 20px 20px; }
+    padding: 24px; }
+.dropzone.dz-started {
+    display: grid;
+    grid-template-columns: repeat(5, 120px);
+    justify-content: space-between;
+    row-gap: 24px; }
+@media (max-width: 991.98px) {
+    .dropzone.dz-started {
+        grid-template-columns: repeat(3, 120px); } }
+@media (max-width: 575.98px) {
+    .dropzone.dz-started {
+        grid-template-columns: repeat(2, 120px); } }
 .dropzone.dz-clickable {
     cursor: pointer; }
 .dropzone.dz-clickable * {
@@ -208,7 +219,7 @@
     position: relative;
     display: inline-block;
     vertical-align: top;
-    margin: 16px;
+    margin: 0;
     min-height: 100px; }
 .dropzone .dz-preview:hover {
     z-index: 1000; }
