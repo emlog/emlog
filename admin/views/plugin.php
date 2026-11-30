@@ -119,7 +119,8 @@ if ($plugins) {
                                 </td>
                                 <td>
                                     <div class="mt-3 small">
-                                        <?= $val['Version'] ?>
+                                        <div><?= $val['Version'] ?></div>
+                                        <div class="mt-1"><span class="badge badge-light text-muted">ID: <?= htmlspecialchars($val['Plugin']) ?></span></div>
                                     </div>
                                 </td>
                                 <td>
