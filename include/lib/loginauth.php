@@ -181,8 +181,17 @@ class LoginAuth
     {
         $token = isset($_REQUEST['token']) ? addslashes($_REQUEST['token']) : '';
         $sessionToken = self::getToken();
+        if (defined('STRICT_TOKEN_CHECK') && STRICT_TOKEN_CHECK === true) {
+            if (empty($sessionToken) || empty($token) || $token !== $sessionToken) {
+                emMsg('Token校验失败，请尝试清理浏览器cookie后刷新页面或者更换浏览器重试');
+            }
+            return;
+        }
         // The session is abnormal, the /tmp directory may not be writable, skip the check
-        if (empty($sessionToken) || empty($token) || $token !== $sessionToken) {
+        if (empty($sessionToken)) {
+            return;
+        }
+        if ($token !== $sessionToken) {
             emMsg('Token校验失败，请尝试清理浏览器cookie后刷新页面或者更换浏览器重试');
         }
     }

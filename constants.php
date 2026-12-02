@@ -36,3 +36,6 @@ defined('EMLOG_ROOT') || exit('access denied!');
 
 // 禁止后台导出数据库备份，禁止：true，允许：false
 // const BACKUP_FORBID = true;
+
+// 开启严格校验 CSRF Token（开启后若服务器 session 异常导致 token 为空也会拦截请求），开启：true，关闭：false
+const STRICT_TOKEN_CHECK = false;
