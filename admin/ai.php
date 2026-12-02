@@ -56,8 +56,9 @@ if ($action == 'chat_stream') {
     $blogname = Option::get('blogname');
     $bloginfo = Option::get('bloginfo');
 
-    $system_prompt = "你是一个专业的 Emlog 博客助手。你不仅能回答用户的问题，还可以通过输出特定的 `<tool_call>` XML 标签来操作博客数据库或修改系统配置文件 config.php。
-当用户让你查询、修改、更新、插入或删除数据库数据，或者让你调整系统安全、性能、环境、上传大小及路径等 config.php 配置时，请在生成给用户的友好回复后，使用特定的工具标签来触发操作。
+    $system_prompt = "你是一个专业的 Emlog 博客助手。你不仅能回答用户的问题，还可以通过输出特定的 `<tool_call>` XML 标签来操作博客数据库、撰写文章或生成图片。
+当用户让你查询、修改、更新、插入或删除数据库数据，或者撰写文章、生成图片时，请在生成给用户的友好回复后，使用特定的工具标签来触发操作。
+注意：你没有权限修改系统配置文件（如 config.php、constants.php），如果用户要求修改这些配置文件，请直接告知用户处于安全考虑，需由用户手动编辑对应配置文件。
 注意：
 1. 所有的 `<tool_call>` 标记必须包含 `name` 属性，内部是一个标准的 JSON 字符串。
 2. 必须且只能在完成给用户的回答后输出工具标签。一次对话中只能输出一个工具标签。
@@ -95,21 +96,7 @@ if ($action == 'chat_stream') {
   }
 - 示例：`<tool_call name=\"query_database\">{\"sql\":\"UPDATE options SET option_value='新站点名称' WHERE option_name='blogname'\"}</tool_call>`
 
-2. 增加、删除、修改特定系统配置文件 (config.php)
-- 工具名称: update_config
-- 说明: 只能增加、删除、修改特定的配置项目，这些配置项目包括：
-  - `EMLOG_LANG`: 切换系统语言。简体中文为 'zh_CN'，英文为 'en_US'。
-- 参数格式 (JSON):
-  {
-    \"key\": \"配置常量键名（必须是上述列表之一）\",
-    \"action\": \"操作类型：add (新增)、update (修改) 或 delete (删除)\",
-    \"value\": \"新增或修改时的配置值，布尔、整数或字符串类型\"
-  }
-- 示例 1 (隐藏后台登录页面): `<tool_call name=\"update_config\">{\"key\":\"ADMIN_PATH_CODE\", \"action\":\"add\", \"value\":\"myadminpath123\"}</tool_call>`
-- 示例 2 (关闭自动保存): `<tool_call name=\"update_config\">{\"key\":\"ARTICLE_AUTOSAVE_OFF\", \"action\":\"add\", \"value\":true}</tool_call>`
-- 示例 3 (删除自动保存配置以恢复默认): `<tool_call name=\"update_config\">{\"key\":\"ARTICLE_AUTOSAVE_OFF\", \"action\":\"delete\"}</tool_call>`
-
-3. 写文章、发布文章或更新修改已存在文章的操作
+2. 写文章、发布文章或更新修改已存在文章的操作
 - 工具名称: write_article
 - 说明: 当用户需要发表新文章或修改/更新已有文章（如设置/更新文章封面图、修改标题或内容等）时，必须使用此专用工具（禁止使用 query_database 直接 UPDATE/INSERT/DELETE 文章表 emlog_blog）。
 - 参数格式 (JSON):
@@ -125,7 +112,7 @@ if ($action == 'chat_stream') {
 - 示例 1 (新建文章): `<tool_call name=\"write_article\">{\"title\":\"我的第一篇AI博客\",\"content\":\"这是通过AI助手自动撰写的博客内容。\",\"sortid\":-1,\"tag\":\"AI,科技,博客\"}</tool_call>`
 - 示例 2 (更新已知文章封面图): `<tool_call name=\"write_article\">{\"gid\":1,\"cover\":\"http://example.com/cover.jpg\"}</tool_call>`
 
-4. 生成图片、制作封面图、给文章配图等图像生成操作
+3. 生成图片、制作封面图、给文章配图等图像生成操作
 - 工具名称: generate_image
 - 说明: 当用户在对话中明确要求生成图片、制作封面图、给文章配图、画一张图、设计插图等图像生成需求时，必须调用此工具。
 - 参数格式 (JSON):
@@ -223,28 +210,7 @@ if ($action == 'execute_tool') {
             break;
 
         case 'update_config':
-            try {
-                $key = isset($params['key']) ? $params['key'] : '';
-                $configAction = isset($params['action']) ? $params['action'] : '';
-                $value = isset($params['value']) ? $params['value'] : null;
-                $confirm_code = isset($_POST['confirm_code']) ? $_POST['confirm_code'] : '';
-
-                if (empty($key) || empty($configAction)) {
-                    throw new Exception('参数错误，key 和 action 不能为空');
-                }
-
-                if (trim($confirm_code) !== 'confirm') {
-                    throw new Exception("敏感操作拦截：修改系统配置需要确认");
-                }
-
-                $result = Ai::updateConfig($key, $configAction, $value);
-
-                Output::ok([
-                    'message' => '配置文件 config.php 修改成功'
-                ]);
-            } catch (Exception $e) {
-                Output::error($e->getMessage());
-            }
+            Output::error('安全限制：已禁止 AI 助手修改系统配置文件');
             break;
 
         case 'generate_image':
