@@ -30,12 +30,20 @@ class EmLang
         return self::$_instance;
     }
 
+    /**
+     * 初始化语言配置，默认使用简体中文，已配置数据库时从数据库选项读取
+     *
+     * @return void
+     */
     private function init()
     {
         // Default to Chinese (zh_CN) if not configured
         $lang = self::DEFAULT_LANGUAGE;
-        if (defined('EMLOG_LANG')) {
-            $lang = EMLOG_LANG;
+        if (defined('DB_HOST') && class_exists('Option')) {
+            $dbLang = Option::get('language');
+            if (!empty($dbLang)) {
+                $lang = $dbLang;
+            }
         }
 
         $this->_currentLanguage = $lang;

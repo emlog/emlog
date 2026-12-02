@@ -155,7 +155,7 @@ if (empty($action)) {
         'zh_CN' => '简体中文',
         'en_US' => 'English',
     ];
-    $language = defined('EMLOG_LANG') ? EMLOG_LANG : 'zh_CN';
+    $language = Option::get('language');
 
     include View::getAdmView('header');
     require_once(View::getAdmView('setting'));
@@ -197,10 +197,7 @@ if ($action == 'save') {
     ];
 
     if (in_array($language, ['zh_CN', 'en_US'])) {
-        $configFile = EMLOG_ROOT . '/config.php';
-        $configContent = file_get_contents($configFile);
-        $configContent = preg_replace("/const EMLOG_LANG = '.*?';/", "const EMLOG_LANG = '{$language}';", $configContent);
-        file_put_contents($configFile, $configContent);
+        $getData['language'] = $language;
     }
 
     if ($getData['comment_code'] == 'y' && !checkGDSupport()) {

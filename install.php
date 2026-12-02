@@ -542,9 +542,7 @@ EOT;
         . "\n//Auth key\n"
         . "const AUTH_KEY = '" . $PHPASS->HashPassword(getRandStr(32) . md5(getIp()) . getUA() . microtime()) . "';"
         . "\n//Cookie name\n"
-        . "const AUTH_COOKIE_NAME = 'EM_AUTHCOOKIE_" . sha1(getRandStr(32, false) . md5(getIp()) . getUA() . microtime()) . "';"
-        . "\n//Language\n"
-        . "const EMLOG_LANG = '$lang';";
+        . "const AUTH_COOKIE_NAME = 'EM_AUTHCOOKIE_" . sha1(getRandStr(32, false) . md5(getIp()) . getUA() . microtime()) . "';";
 
     if (!file_put_contents('config.php', $config)) {
         emMsg(_langInstall('config_not_writable'));
@@ -716,6 +714,7 @@ INSERT INTO {$db_prefix}options (option_name, option_value) VALUES
 ('isalias_html','n'),
 ('is_sample_url','n'),
 ('timezone','Asia/Shanghai'),
+('language','$lang'),
 ('active_plugins','$def_plugin'),
 ('widget_title','$widget_title'),
 ('custom_widget','a:0:{}'),

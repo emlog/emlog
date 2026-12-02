@@ -48,6 +48,11 @@ class Option
                     return '微语';
                 }
                 return $options_cache['twitter_name'];
+            case 'language':
+                if (empty($options_cache['language'])) {
+                    return 'zh_CN';
+                }
+                return $options_cache['language'];
             default:
                 return isset($options_cache[$option]) ? $options_cache[$option] : '';
         }
