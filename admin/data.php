@@ -85,6 +85,10 @@ if ($action === 'backup') {
 }
 
 if ($action === 'import') {
+    if ((defined('IMPORT_FORBID') && IMPORT_FORBID === true) || (defined('DATA_IMPORT_FORBID') && DATA_IMPORT_FORBID === true)) {
+        emMsg(_lang('import_forbidden'));
+    }
+
     LoginAuth::checkToken();
     $sqlfile = isset($_FILES['sqlfile']) ? $_FILES['sqlfile'] : '';
     if (!$sqlfile) {
