@@ -79,14 +79,18 @@ if (empty($action)) {
 }
 
 if ($action === 'get_all_shortcuts') {
+    if (!User::isAdmin()) {
+        Output::error(_lang('permission_denied'));
+    }
     $allShortcus = Shortcut::getAll();
     Output::ok($allShortcus);
 }
 
 if ($action === 'add_shortcut') {
-    if (!User::haveEditPermission()) {
+    if (!User::isAdmin()) {
         emMsg(_lang('permission_denied'));
     }
+    LoginAuth::checkToken();
     $shortcut = Input::postStrArray('shortcut');
     $shortcutSet = [];
     foreach ($shortcut as $item) {

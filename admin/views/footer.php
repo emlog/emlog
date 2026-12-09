@@ -66,6 +66,7 @@
                 </button>
             </div>
             <form action="index.php?action=add_shortcut" method="post">
+                <input type="hidden" name="token" value="<?= LoginAuth::genToken() ?>" />
                 <div class="modal-body" id="shortcutModalBody">
                     <p class="text-center"><?= _lang('loading') ?></p>
                 </div>
