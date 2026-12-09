@@ -466,7 +466,7 @@ return [
     'enable_link_alias' => '启用链接别名',
     'enable_link_alias_html' => '启用链接别名html后缀',
     'enable_simple_url' => '启用简洁文章链接（去掉文件格式和目录格式中的 post 字符）',
-    'url_rewrite_warning' => '如修改文章链接后文章无法访问，请配置服务器伪静态规则，或者改回默认格式并关闭文章连接别名。',
+    'url_rewrite_warning' => '如果设置后文章无法访问，请配置服务器伪静态规则，或者改回默认格式并关闭文章连接别名。',
     'nginx_rewrite_rule' => 'Nginx 服务器伪静态规则',
     'more_rewrite_rules' => '更多伪静态规则请参考文档',
     'faq' => '常见问题',
