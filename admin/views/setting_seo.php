@@ -72,19 +72,26 @@
                 <label class="custom-control-label" for="is_sample_url"><?= _lang('enable_simple_url'); ?></label>
             </div>
             <div class="alert alert-warning mt-3">
-                <?= _lang('url_rewrite_warning'); ?><br>
-            </div>
-            <div class="alert alert-primary">
-                <p>
-                    <?= _lang('nginx_rewrite_rule'); ?>：<br><br>
-                    location / {<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;index index.php index.html;<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;if (!-e $request_filename){<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite ^/(.*)$ /index.php last;<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
-                    }
-                </p>
-                <?= _lang('more_rewrite_rules'); ?>：<a href="https://www.emlog.net/docs/faq" target="_blank"><?= _lang('faq'); ?></a>
+                <div><?= _lang('url_rewrite_warning'); ?></div>
+                <div class="mt-2 d-flex flex-wrap align-items-center small">
+                    <a href="#nginxRuleCollapse" class="alert-link mr-3" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="nginxRuleCollapse" id="toggleNginxRule">
+                        <i class="icofont-rounded-right"></i> <?= _lang('nginx_rewrite_rule'); ?>
+                    </a>
+                    <span><?= _lang('more_rewrite_rules'); ?>：<a href="https://www.emlog.net/docs/faq" target="_blank" class="alert-link"><?= _lang('faq'); ?> <i class="icofont-external-link"></i></a></span>
+                </div>
+                <div class="collapse mt-2" id="nginxRuleCollapse">
+                    <div class="position-relative">
+                        <pre class="bg-light border rounded p-2 mb-0 small text-dark" id="nginxRuleCode"><code>location / {
+    index index.php index.html;
+    if (!-e $request_filename){
+        rewrite ^/(.*)$ /index.php last;
+    }
+}</code></pre>
+                        <button type="button" class="btn btn-sm btn-outline-secondary position-absolute" id="copyNginxRule" style="top: 6px; right: 6px;">
+                            <i class="icofont-ui-copy"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
             <h4 class="mt-4"><?= _lang('header_info'); ?></h4>
             <div class="form-group">
@@ -162,6 +169,30 @@
         $("#seo_setting_form").submit(function(event) {
             event.preventDefault();
             submitForm("#seo_setting_form");
+        });
+
+        // 切换 Nginx 伪静态规则展开/收起图标
+        $("#nginxRuleCollapse").on("show.bs.collapse", function() {
+            $("#toggleNginxRule i").removeClass("icofont-rounded-right").addClass("icofont-rounded-down");
+        }).on("hide.bs.collapse", function() {
+            $("#toggleNginxRule i").removeClass("icofont-rounded-down").addClass("icofont-rounded-right");
+        });
+
+        // 复制 Nginx 伪静态规则
+        $("#copyNginxRule").click(function() {
+            var codeText = $("#nginxRuleCode").text();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(codeText).then(function() {
+                    cocoMessage.success('<?= _lang('copy_success'); ?>', 2000);
+                });
+            } else {
+                var $temp = $("<textarea>");
+                $("body").append($temp);
+                $temp.val(codeText).select();
+                document.execCommand("copy");
+                $temp.remove();
+                cocoMessage.success('<?= _lang('copy_success'); ?>', 2000);
+            }
         });
     });
 </script>
