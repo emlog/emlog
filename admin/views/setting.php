@@ -110,6 +110,9 @@
                 <input class="form-control" value="<?= $comment_interval ?>" name="comment_interval" id="comment_interval" style="width:100px;" type="number" min="0" />
                 <label for="comment_interval" class="ml-2"><?= _lang('comment_interval'); ?></label>
             </div>
+            <div class="text-muted mt-2" style="font-size: 0.875rem;">
+                <?= _lang('comment_anti_spam_tip'); ?>：<a href="store.php?keyword=反垃圾插件"><?= _lang('install_anti_spam_plugin'); ?></a>
+            </div>
             <hr>
             <h4><?= _lang('article_setting'); ?></h4>
             <div class="form-group form-inline">
@@ -130,6 +133,9 @@
             <div class="custom-control custom-switch">
                 <input class="custom-control-input" type="checkbox" value="y" name="isfullsearch" id="isfullsearch" <?= $conf_isfullsearch ?> />
                 <label class="custom-control-label" for="isfullsearch"><?= _lang('full_text_search'); ?></label>
+            </div>
+            <div class="text-muted mt-3" style="font-size: 0.875rem;">
+                <?= _lang('wysiwyg_editor_tip'); ?>：<a href="store.php?action=plu&sid=20"><?= _lang('install_tinymce_plugin'); ?></a>
             </div>
             <hr>
             <h4><?= _lang('upload_setting'); ?></h4>
