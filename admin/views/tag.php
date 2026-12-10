@@ -134,9 +134,9 @@
                 </div>
                 <div class="modal-footer border-0">
                     <input type="hidden" value="" id="tid" name="tid" />
+                    <a class="btn btn-sm btn-outline-danger mr-auto" href="javascript:deltags();"><?= _lang('delete') ?></a>
                     <button type="button" class="btn btn-sm btn-light" data-dismiss="modal"><?= _lang('cancel') ?></button>
                     <button type="submit" class="btn btn-sm btn-success"><?= _lang('save') ?></button>
-                    <a class="btn btn-sm btn-outline-danger" href="javascript:deltags();"><?= _lang('delete') ?></a>
                 </div>
             </form>
         </div>
