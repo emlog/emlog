@@ -103,6 +103,7 @@
             </div>
             <?php if (!empty($pages)): ?>
                 <div class="list_footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm mr-2" id="selectAllBtn"><?= _lang('select_all') ?></button>
                     <div class="btn-group">
                         <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false"><?= _lang('operation') ?></button>
                         <div class="dropdown-menu">

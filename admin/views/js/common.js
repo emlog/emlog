@@ -1017,13 +1017,16 @@ function initShortcutBar() {
  */
 function initCheckboxSelectAll(checkAllSelector, containerSelector) {
     $(checkAllSelector).click(function () {
+        let checked = $(this).prop('checked');
         let cardCheckboxes = $(containerSelector).find('input[type=checkbox]');
-        cardCheckboxes.prop('checked', $(this).prop('checked'));
+        cardCheckboxes.prop('checked', checked);
+        $(checkAllSelector).prop('checked', checked);
     });
 
     $(containerSelector).find('input[type=checkbox]').click(function () {
-        let allChecked = true;
-        $(containerSelector).find('input[type=checkbox]').each(function () {
+        let checkboxes = $(containerSelector).find('input[type=checkbox]');
+        let allChecked = checkboxes.length > 0;
+        checkboxes.each(function () {
             if (!$(this).prop('checked')) {
                 allChecked = false;
                 return false;
@@ -1098,7 +1101,16 @@ function initAutoResizeTextareas() {
 
 $(function () {
     // 复选框全选
-    initCheckboxSelectAll('#checkAllItem', '.checkboxContainer');
+    initCheckboxSelectAll('#checkAllItem, .checkAllItem', '.checkboxContainer');
+
+    // 底部全选按钮：切换全选/取消全选状态并与表头复选框同步
+    $(document).on('click', '#selectAllBtn', function () {
+        let $checkboxes = $('.checkboxContainer').find('input[type=checkbox]');
+        let allChecked = $checkboxes.length > 0 && $checkboxes.filter(':checked').length === $checkboxes.length;
+        let targetState = !allChecked;
+        $checkboxes.prop('checked', targetState);
+        $('#checkAllItem').prop('checked', targetState);
+    });
 
     // 应用商店：应用安装
     $(document).on('click', '.installBtn', function (e) {

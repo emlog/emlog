@@ -89,6 +89,7 @@
     <?php if (!empty($links)): ?>
         <div class="list_footer">
             <input type="submit" value="<?= _lang('save_sort'); ?>" class="btn btn-sm btn-success mr-2 shadow-sm" />
+            <button type="button" class="btn btn-outline-secondary btn-sm mr-2" id="selectAllBtn"><?= _lang('select_all') ?></button>
             <a href="javascript: link_batch_delete();" class="btn btn-sm btn-outline-danger"><?= _lang('delete') ?></a>
         </div>
     <?php endif; ?>

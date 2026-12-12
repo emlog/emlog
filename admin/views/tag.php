@@ -48,10 +48,7 @@
             <input name="token" id="token" value="<?= LoginAuth::genToken() ?>" type="hidden" />
             <input name="operate" id="operate" value="" type="hidden" />
             <div class="col-auto my-1">
-                <div class="custom-control custom-checkbox mr-sm-2">
-                    <input type="checkbox" class="custom-control-input" id="checkAllItem">
-                    <label class="custom-control-label" for="checkAllItem"><?= _lang('select_all') ?></label>
-                </div>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="selectAllBtn"><?= _lang('select_all') ?></button>
             </div>
             <div class="col-auto my-1 form-inline">
                 <a href="javascript:tagact('del');" class="btn btn-sm btn-outline-danger"><?= _lang('delete') ?></a>

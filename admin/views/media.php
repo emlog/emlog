@@ -240,10 +240,7 @@ $emptyAction = '<a href="#" class="btn btn-sm btn-success" data-toggle="modal" d
             <input name="sid" value="<?= $sid ?>" type="hidden" />
             <input name="operate" id="operate" value="" type="hidden" />
             <div class="col-auto my-1">
-                <div class="custom-control custom-checkbox mr-sm-2">
-                    <input type="checkbox" class="custom-control-input" id="checkAllItem">
-                    <label class="custom-control-label" for="checkAllItem"><?= _lang('select_all') ?></label>
-                </div>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="selectAllBtn"><?= _lang('select_all') ?></button>
             </div>
             <a href="javascript:mediaact('del');" class="btn btn-outline-danger btn-sm"><?= _lang('delete') ?></a>
             <div class="col-auto my-1 form-inline">
