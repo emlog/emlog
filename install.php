@@ -908,6 +908,17 @@ CREATE TABLE {$db_prefix}blog_fields (
     `field_value` longtext,
     PRIMARY KEY (`id`),
     KEY `gid` (`gid`)
+)" . $table_charset_sql . "
+DROP TABLE IF EXISTS {$db_prefix}user_credits_log;
+CREATE TABLE {$db_prefix}user_credits_log (
+    id int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '积分日志ID',
+    uid int(11) unsigned NOT NULL COMMENT '用户UID',
+    action varchar(32) NOT NULL DEFAULT '' COMMENT '变动类型',
+    credits int(11) NOT NULL COMMENT '变动积分（正数增加，负数减少）',
+    remark varchar(255) NOT NULL DEFAULT '' COMMENT '变动说明',
+    create_time int(11) unsigned NOT NULL COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_uid (uid)
 )" . $table_charset_sql;
 
     $array_sql = preg_split("/;[\r\n]/", $sql);

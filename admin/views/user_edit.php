@@ -49,7 +49,7 @@
                 <input type="password" class="form-control" name="password2" id="password2">
             </div>
             <div class="form-group">
-                <label for="credits"><?= _lang('credits') ?></label>
+                <label for="credits"><?= _lang('credits') ?> <small class="ml-2"><a href="data.php?action=credits&uid=<?= $uid ?>">查看<?= _lang('credits') ?>记录</a></small></label>
                 <input class="form-control" value="<?= $credits ?>" name="credits" id="credits" type="number" min="0" step="1" max="999999999" required>
             </div>
             <div class="form-group">

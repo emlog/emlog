@@ -12,7 +12,12 @@ class Order_Model
     private $table;
     private $app_name;
 
-    function __construct($app_name)
+    /**
+     * 构造函数
+     *
+     * @param string $app_name 应用别名
+     */
+    public function __construct($app_name = '')
     {
         $this->app_name = $app_name;
         $this->db = Database::getInstance();
@@ -88,17 +93,25 @@ class Order_Model
      * 获取全部订单列表
      * @param int $page
      * @param int $perpage
+     * @param string $orderId 订单号关键词
      * @return array
      */
-    function getOrders($page = 1, $perpage = 10)
+    function getOrders($page = 1, $perpage = 10, $orderId = '')
     {
-        $page = (int)$page;
-        $perpage = (int)$perpage;
+        $page = max(1, (int)$page);
+        $perpage = max(1, (int)$perpage);
+        $orderId = trim($orderId);
+        $where = '';
+        if ($orderId !== '') {
+            $safeOrderId = $this->db->escape_string($orderId);
+            $where = "WHERE order_id LIKE '%$safeOrderId%'";
+        }
 
         $offset = ($page - 1) * $perpage;
         $sql = sprintf(
-            "SELECT * FROM `%s` ORDER BY create_time DESC LIMIT %d OFFSET %d",
+            "SELECT * FROM `%s` %s ORDER BY create_time DESC LIMIT %d OFFSET %d",
             $this->table,
+            $where,
             $perpage,
             (int)$offset
         );
@@ -224,6 +237,25 @@ class Order_Model
         $order['pay_type'] = (string)$order['pay_type'];
         $order['sku_name'] = (string)$order['sku_name'];
         return $order;
+    }
+
+    /**
+     * 获取全部订单总数
+     *
+     * @param string $orderId 订单号关键词
+     * @return int 订单总数
+     */
+    public function getOrderCount($orderId = '')
+    {
+        $orderId = trim($orderId);
+        $where = '';
+        if ($orderId !== '') {
+            $safeOrderId = $this->db->escape_string($orderId);
+            $where = "WHERE order_id LIKE '%$safeOrderId%'";
+        }
+        $sql = sprintf("SELECT COUNT(*) as count FROM `%s` %s", $this->table, $where);
+        $result = $this->db->once_fetch_array($sql);
+        return isset($result['count']) ? (int)$result['count'] : 0;
     }
 
     /**

@@ -12,12 +12,14 @@ class User_Model
     private $db;
     private $table;
     private $table_blog;
+    private $table_credits_log;
 
     public function __construct()
     {
         $this->db = Database::getInstance();
         $this->table = DB_PREFIX . 'user';
         $this->table_blog = DB_PREFIX . 'blog';
+        $this->table_credits_log = DB_PREFIX . 'user_credits_log';
     }
 
     /**
@@ -276,6 +278,7 @@ class User_Model
     {
         $uid = (int)$uid;
         $this->db->query("update $this->table_blog set author=1, checked='y' where author=$uid");
+        $this->db->query("delete from $this->table_credits_log where uid=$uid");
         $this->db->query("delete from $this->table where uid=$uid");
     }
 
@@ -383,31 +386,126 @@ class User_Model
     }
 
     /**
-     * 增加用户的积分
+     * 增加用户的积分并记录变更日志
+     *
+     * @param int $uid 用户UID
+     * @param int $count 增加的积分数
+     * @param string $action 变动类型
+     * @param string $remark 变动说明
+     * @return bool
      */
-    public function addCredits($uid, $count)
+    public function addCredits($uid, $count, $action = '', $remark = '')
     {
         $uid = (int)$uid;
         $count = (int)$count;
-        if ($count < 0) {
-            $count = 0;
+        if ($count <= 0) {
+            return true;
         }
         $this->db->query("UPDATE $this->table SET credits=credits+$count WHERE uid=$uid");
+        $this->addCreditsLog($uid, $count, $action, $remark);
         return true;
     }
 
     /**
-     * 减少用户的积分
+     * 减少用户的积分并记录变更日志
+     *
+     * @param int $uid 用户UID
+     * @param int $count 减少的积分数
+     * @param string $action 变动类型
+     * @param string $remark 变动说明
+     * @return bool
      */
-    public function reduceCredits($uid, $count)
+    public function reduceCredits($uid, $count, $action = '', $remark = '')
     {
         $uid = (int)$uid;
         $count = (int)$count;
-        if ($count < 0) {
-            $count = 0;
+        if ($count <= 0) {
+            return true;
         }
+        $user = $this->getOneUser($uid);
+        $current = isset($user['credits']) ? (int)$user['credits'] : 0;
         $this->db->query("UPDATE $this->table SET credits = IF(credits >= $count, credits - $count, 0) WHERE uid = $uid");
+        $actual = $current >= $count ? $count : $current;
+        if ($actual > 0) {
+            $this->addCreditsLog($uid, -$actual, $action, $remark);
+        }
         return true;
+    }
+
+    /**
+     * 记录积分变更日志
+     *
+     * @param int $uid 用户UID
+     * @param int $credits 变动积分（正数增加，负数减少）
+     * @param string $action 变动类型
+     * @param string $remark 变动说明
+     * @return bool
+     */
+    public function addCreditsLog($uid, $credits, $action = '', $remark = '')
+    {
+        $uid = (int)$uid;
+        $credits = (int)$credits;
+        if ($uid <= 0 || $credits === 0) {
+            return false;
+        }
+        $action = trim($action);
+        $remark = trim($remark);
+        if (function_exists('mb_substr')) {
+            $action = mb_substr($action, 0, 32, 'UTF-8');
+            $remark = mb_substr($remark, 0, 255, 'UTF-8');
+        } else {
+            $action = substr($action, 0, 32);
+            $remark = substr($remark, 0, 255);
+        }
+        $action = $this->db->escape_string($action);
+        $remark = $this->db->escape_string($remark);
+        $createTime = time();
+        $sql = "INSERT INTO $this->table_credits_log (uid, action, credits, remark, create_time) VALUES ($uid, '$action', $credits, '$remark', $createTime)";
+        $this->db->query($sql);
+        doAction('credits_change', $uid, $credits, $action, $remark);
+        return true;
+    }
+
+    /**
+     * 获取积分变更日志列表
+     *
+     * @param int $uid 用户UID（0表示查询全部用户）
+     * @param int $page 页码
+     * @param int $perpage_num 每页数量
+     * @return array
+     */
+    public function getCreditsLogs($uid = 0, $page = 1, $perpage_num = 20)
+    {
+        $uid = (int)$uid;
+        $page = max(1, (int)$page);
+        $perpage_num = max(1, (int)$perpage_num);
+        $condition = $uid > 0 ? "WHERE l.uid = $uid" : '';
+        $startId = ($page - 1) * $perpage_num;
+        $sql = "SELECT l.*, u.username, u.nickname FROM $this->table_credits_log l LEFT JOIN $this->table u ON l.uid = u.uid $condition ORDER BY l.id DESC LIMIT $startId, $perpage_num";
+        $res = $this->db->query($sql);
+        $logs = [];
+        while ($row = $this->db->fetch_array($res)) {
+            $row['id'] = (int)$row['id'];
+            $row['uid'] = (int)$row['uid'];
+            $row['credits'] = (int)$row['credits'];
+            $row['create_time'] = (int)$row['create_time'];
+            $logs[] = $row;
+        }
+        return $logs;
+    }
+
+    /**
+     * 获取积分变更日志总数
+     *
+     * @param int $uid 用户UID（0表示查询全部用户）
+     * @return int
+     */
+    public function getCreditsLogCount($uid = 0)
+    {
+        $uid = (int)$uid;
+        $condition = $uid > 0 ? "WHERE uid = $uid" : '';
+        $data = $this->db->once_fetch_array("SELECT COUNT(*) AS total FROM $this->table_credits_log $condition");
+        return isset($data['total']) ? (int)$data['total'] : 0;
     }
 
     public function updateUserActivityTime($uid)

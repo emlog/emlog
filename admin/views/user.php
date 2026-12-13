@@ -2,7 +2,10 @@
 <?= FlashMsg::renderUserAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h4 mb-0 text-gray-800"><?= _lang('user') ?></h1>
-    <a href="#" class="btn btn-sm btn-success shadow-sm mt-4" data-toggle="modal" data-target="#exampleModal"><i class="icofont-plus"></i> <?= _lang('add_user') ?></a>
+    <div>
+        <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary shadow-sm mt-4 mr-1"><?= _lang('credits') ?>记录</a>
+        <a href="#" class="btn btn-sm btn-success shadow-sm mt-4" data-toggle="modal" data-target="#exampleModal"><i class="icofont-plus"></i> <?= _lang('add_user') ?></a>
+    </div>
 </div>
 <div class="card shadow mb-4">
     <div class="card-header py-3">
@@ -68,7 +71,7 @@
                                     <br />
                                     <span class="small mr-2"> ID:<?= $val['uid'] ?></span>
                                     <span class="small mr-2"><?= _lang('article') ?>:<a href="article.php?uid=<?= $val['uid'] ?>"><?= $user_log_num ?></a></span>
-                                    <span class="small"> <?= _lang('credits') ?>:<?= $val['credits'] ?></span>
+                                    <span class="small"> <?= _lang('credits') ?>:<a href="data.php?action=credits&uid=<?= $val['uid'] ?>"><?= $val['credits'] ?></a></span>
                                 </td>
                                 <td><?= $val['email'] ?></td>
                                 <td><?= $val['ip'] ?></td>

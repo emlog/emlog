@@ -10,6 +10,7 @@
         <li class="nav-item"><a class="nav-link" href="./setting.php?action=seo"><?= _lang('setting_seo'); ?></a></li>
         <li class="nav-item"><a class="nav-link active" href="./setting.php?action=ai"><?= _lang('setting_ai'); ?></a></li>
         <li class="nav-item"><a class="nav-link" href="./setting.php?action=api"><?= _lang('setting_api'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=backup">备份/还原</a></li>
         <li class="nav-item"><a class="nav-link" href="./blogger.php"><?= _lang('setting_profile'); ?></a></li>
     </ul>
 </div>

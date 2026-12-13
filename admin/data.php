@@ -13,9 +13,38 @@
 
 require_once 'globals.php';
 
-if (!$action) {
+if (!$action || $action === 'orders') {
+    $Order_Model = new Order_Model();
+    $orderId = trim(Input::getStrVar('order_id', ''));
+    $page = Input::getIntVar('page', 1);
+    $perPage = 20;
+
+    $orders = $Order_Model->getOrders($page, $perPage, $orderId);
+    $orderCount = $Order_Model->getOrderCount($orderId);
+    $subPage = $orderId !== '' ? '&order_id=' . urlencode($orderId) : '';
+    $pageurl = pagination($orderCount, $perPage, $page, "data.php?action=orders{$subPage}&page=");
+
     include View::getAdmView('header');
-    require_once(View::getAdmView('data'));
+    require_once(View::getAdmView('data_orders'));
+    include View::getAdmView('footer');
+    View::output();
+}
+
+if ($action === 'credits') {
+    $User_Model = new User_Model();
+    $uid = Input::getIntVar('uid', 0);
+    $page = Input::getIntVar('page', 1);
+    $perPage = 20;
+
+    $logs = $User_Model->getCreditsLogs($uid, $page, $perPage);
+    $logCount = $User_Model->getCreditsLogCount($uid);
+    $targetUser = $uid > 0 ? $User_Model->getOneUser($uid) : [];
+
+    $subPage = $uid > 0 ? '&uid=' . $uid : '';
+    $pageurl = pagination($logCount, $perPage, $page, "data.php?action=credits{$subPage}&page=");
+
+    include View::getAdmView('header');
+    require_once(View::getAdmView('data_credits'));
     include View::getAdmView('footer');
     View::output();
 }
@@ -67,7 +96,7 @@ if ($action === 'backup') {
     unlink($tempFile);
 
     if (($dumpfile = emZip($filename . '.sql', $dumpfile)) === false) {
-        FlashMsg::redirectAdmin('data', 'error_f');
+        FlashMsg::redirectAdmin('setting', 'error_f', array('action' => 'backup'), 'data_flash_messages');
     }
 
     // Clear output buffer to prevent any accidental output
@@ -103,14 +132,14 @@ if ($action === 'import') {
         $ret = emUnZip($sqlfile['tmp_name'], dirname($sqlfile['tmp_name']), 'backup');
         switch ($ret) {
             case -3:
-                FlashMsg::redirectAdmin('data', 'error_e');
+                FlashMsg::redirectAdmin('setting', 'error_e', array('action' => 'backup'), 'data_flash_messages');
                 break;
             case 1:
             case 2:
-                FlashMsg::redirectAdmin('data', 'error_d');
+                FlashMsg::redirectAdmin('setting', 'error_d', array('action' => 'backup'), 'data_flash_messages');
                 break;
             case 3:
-                FlashMsg::redirectAdmin('data', 'error_c');
+                FlashMsg::redirectAdmin('setting', 'error_c', array('action' => 'backup'), 'data_flash_messages');
                 break;
         }
         $sqlfile['tmp_name'] = dirname($sqlfile['tmp_name']) . '/' . str_replace('.zip', '.sql', $sqlfile['name']);
@@ -123,7 +152,7 @@ if ($action === 'import') {
     checkSqlFileInfo($sqlfile['tmp_name']);
     importData($sqlfile['tmp_name']);
     $CACHE->updateCache();
-    FlashMsg::redirectAdmin('data', 'active_import');
+    FlashMsg::redirectAdmin('setting', 'active_import', array('action' => 'backup'), 'data_flash_messages');
 }
 
 /**
@@ -524,5 +553,5 @@ function checkBOM($contents)
 if ($action == 'Cache') {
     Register::isRegServer();
     $CACHE->updateCache();
-    FlashMsg::redirectAdmin('data', 'active_mc');
+    FlashMsg::redirectAdmin('setting', 'active_mc', array('action' => 'backup'), 'data_flash_messages');
 }

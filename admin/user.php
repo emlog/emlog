@@ -213,6 +213,11 @@ if ($action == 'update') {
     }
 
     $User_Model->updateUser($userData, $uid);
+    $oldCredits = isset($oldUser['credits']) ? (int)$oldUser['credits'] : 0;
+    $creditsDiff = $credits - $oldCredits;
+    if ($creditsDiff !== 0) {
+        $User_Model->addCreditsLog($uid, $creditsDiff, 'admin', '管理员后台调整积分');
+    }
     $CACHE->updateCache('user');
     FlashMsg::redirectAdmin('user', 'active_update');
 }

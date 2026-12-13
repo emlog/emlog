@@ -1,9 +1,21 @@
 <?php defined('EMLOG_ROOT') || exit('access denied!'); ?>
 <?= FlashMsg::renderDataAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data'); ?></h1>
+    <h1 class="h4 mb-0 text-gray-800"><?= _lang('setting'); ?></h1>
 </div>
-<div class="card-deck">
+<div class="panel-heading">
+    <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="./setting.php"><?= _lang('setting_basic'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=user"><?= _lang('setting_user'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=mail"><?= _lang('setting_mail'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=seo"><?= _lang('setting_seo'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=ai"><?= _lang('setting_ai'); ?></a></li>
+        <li class="nav-item"><a class="nav-link" href="./setting.php?action=api"><?= _lang('setting_api'); ?></a></li>
+        <li class="nav-item"><a class="nav-link active" href="./setting.php?action=backup">备份/还原</a></li>
+        <li class="nav-item"><a class="nav-link" href="./blogger.php"><?= _lang('setting_profile'); ?></a></li>
+    </ul>
+</div>
+<div class="card-deck mt-2">
     <div class="card">
         <h5 class="card-header"><?= _lang('backup_db'); ?></h5>
         <div class="card-body">
@@ -65,7 +77,7 @@
     $(function() {
         $("#menu_category_sys").addClass('active');
         $("#menu_sys").addClass('show');
-        $("#menu_data").addClass('active');
+        $("#menu_setting").addClass('active');
         setTimeout(hideActived, 3600);
 
         // 监听备份文件上传

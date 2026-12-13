@@ -633,3 +633,10 @@ if ($action == 'ai_update') {
     $CACHE->updateCache('options');
     emDirect("./setting.php?action=ai");
 }
+
+if ($action == 'backup') {
+    include View::getAdmView('header');
+    require_once(View::getAdmView('setting_backup'));
+    include View::getAdmView('footer');
+    View::output();
+}
