@@ -138,7 +138,7 @@ if ($sid == -1) {
                     <thead>
                         <tr>
                             <th><input type="checkbox" id="checkAllItem" /></th>
-                            <th><?= _lang('title') ?></th>
+                            <th style="min-width: 240px;"><?= _lang('title') ?></th>
                             <th><?= _lang('comment') ?></th>
                             <th><?= _lang('views') ?></th>
                             <th><?= _lang('like_dislike_collect') ?></th>
@@ -176,7 +176,7 @@ if ($sid == -1) {
                         ?>
                             <tr>
                                 <td style="width: 20px;"><input type="checkbox" name="blog[]" value="<?= $value['gid'] ?>" class="ids" /></td>
-                                <td>
+                                <td style="min-width: 240px;">
                                     <a href="article.php?action=edit&gid=<?= $value['gid'] ?>"><?= $value['title'] ?></a>
                                     <a href="<?= Url::log($value['gid']) ?>" target="_blank" class="text-muted ml-2"><i class="icofont-external-link"></i></a>
                                     <?php if ($value['top'] == 'y'): ?><span class="badge small badge-success"><?= _lang('home_top') ?></span><?php endif ?>
