@@ -171,7 +171,7 @@
                         <input type="hidden" name="token" value="<?= LoginAuth::genToken() ?>" />
                         <textarea class="form-control" id="reply" name="reply" required></textarea>
                     </div>
-                    <p><a href="javascript:void(0);" class="" id="ai_button_reply">✨</a></p>
+                    <p><a href="javascript:void(0);" class="" id="ai_button_reply"><?= _lang('ai_reply') ?></a></p>
                 </div>
                 <div class="modal-footer border-0">
                     <button type="button" class="btn btn-sm btn-light" data-dismiss="modal"><?= _lang('cancel') ?></button>
@@ -289,7 +289,7 @@
                 },
                 complete: function() {
                     // 恢复按钮状态
-                    $button.prop('disabled', false).text('✨');
+                    $button.prop('disabled', false).text('<?= _lang('ai_reply') ?>');
                 }
             });
         });

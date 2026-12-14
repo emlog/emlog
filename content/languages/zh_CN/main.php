@@ -638,6 +638,7 @@ return [
     'reply_comment' => '回复评论',
     'edit_comment' => '编辑评论',
     'reply' => '回复',
+    'ai_reply' => 'Ai回复',
     'ai_generating' => 'AI生成中...',
     'ai_generate_failed' => 'AI 生成失败',
     'comment_audit_success' => '审核成功',

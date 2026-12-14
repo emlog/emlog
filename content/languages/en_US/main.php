@@ -638,6 +638,7 @@ return [
     'reply_comment' => 'Reply Comment',
     'edit_comment' => 'Edit Comment',
     'reply' => 'Reply',
+    'ai_reply' => 'AI Reply',
     'ai_generating' => 'AI Generating...',
     'ai_generate_failed' => 'AI Generation Failed',
     'comment_audit_success' => 'Approved successfully',
