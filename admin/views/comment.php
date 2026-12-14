@@ -168,6 +168,7 @@
                     <div class="form-group">
                         <input type="hidden" value="" name="cid" id="cid" />
                         <input type="hidden" value="" name="hide" id="hide" />
+                        <input type="hidden" name="token" value="<?= LoginAuth::genToken() ?>" />
                         <textarea class="form-control" id="reply" name="reply" required></textarea>
                     </div>
                     <p><a href="javascript:void(0);" class="" id="ai_button_reply">✨</a></p>

@@ -121,13 +121,23 @@ if ($action === 'batch_operation') {
 }
 
 if ($action === 'doreply') {
+    LoginAuth::checkToken();
+
     $reply = Input::postStrVar('reply');
     $commentId = Input::postIntVar('cid');
-    $hide = Input::postStrVar('hide', 'n');
+    $hide = Input::postStrVar('hide', 'n') === 'y' ? 'y' : 'n';
 
     if (empty($reply)) {
         FlashMsg::redirectAdmin('comment', 'error_c');
     }
+
+    $comment = $Comment_Model->getOneComment($commentId);
+    if (empty($comment)) {
+        emMsg('评论不存在！', './comment.php');
+    }
+
+    // 校验当前用户是否有权操作该评论（防止低权限用户越权回复他人文章评论）
+    $Comment_Model->isYoursComment($commentId);
 
     //回复一条待审核的评论，视为要将其公开（包括回复内容）
     if ($hide == 'y') {
@@ -135,7 +145,6 @@ if ($action === 'doreply') {
         $hide = 'n';
     }
 
-    $comment = $Comment_Model->getOneComment($commentId);
     $blogId = isset($comment['gid']) ? (int)$comment['gid'] : null;
     $content = '@' . addslashes($comment['poster']) . '：' . $reply;
 
