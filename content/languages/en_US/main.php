@@ -348,6 +348,8 @@ return [
     'plugin' => 'Plugins',
     'system' => 'System',
     'data' => 'Data',
+    'data_orders' => 'Orders',
+    'data_credits' => 'Credits',
     'setting' => 'Settings',
     'store' => 'App Store',
 

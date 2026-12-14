@@ -243,8 +243,6 @@
 
     $(function() {
         // menu
-        $("#menu_category_sys").addClass('active');
-        $("#menu_sys").addClass('show');
         $("#menu_setting").addClass('active');
         setTimeout(hideActived, 3600);
 

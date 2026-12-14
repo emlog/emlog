@@ -108,16 +108,20 @@
                 <li class="nav-item" id="menu_category_ext">
                     <a class="nav-link" href="plugin.php"><i class="icofont-plugin"></i><span><?= _lang('plugin') ?></span></a>
                 </li>
-                <li class="nav-item" id="menu_category_sys">
-                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#menu_sys" aria-expanded="true" aria-controls="menu_sys">
-                        <i class="icofont-options"></i><span><?= _lang('system') ?></span>
+                <li class="nav-item" id="menu_category_data">
+                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#menu_data" aria-expanded="true" aria-controls="menu_data">
+                        <i class="em-icon-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 A8 3 0 1 0 20 6 A8 3 0 1 0 4 6 Z M4 7.8 V12 A8 3 0 0 0 20 12 V7.8 A8 3 0 0 1 4 7.8 Z M4 13.8 V18 A8 3 0 0 0 20 18 V13.8 A8 3 0 0 1 4 13.8 Z"/></svg></i><span><?= _lang('data') ?></span>
                     </a>
-                    <div id="menu_sys" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                    <div id="menu_data" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
                         <div class="bg-white py-2 collapse-inner rounded">
-                            <a class="collapse-item" id="menu_data" href="data.php"><?= _lang('data') ?></a>
-                            <a class="collapse-item" id="menu_setting" href="setting.php"><?= _lang('setting') ?></a>
+                            <a class="collapse-item" id="menu_data_orders" href="data.php"><?= _lang('data_orders') ?></a>
+                            <a class="collapse-item" id="menu_data_credits" href="data.php?action=credits"><?= _lang('data_credits') ?></a>
+                            <?php doAction('adm_menu_data') ?>
                         </div>
                     </div>
+                </li>
+                <li class="nav-item" id="menu_setting">
+                    <a class="nav-link" href="setting.php"><i class="icofont-options"></i><span><?= _lang('setting') ?></span></a>
                 </li>
                 <?php if (!defined('OFFLINE_MODE') || OFFLINE_MODE !== true): ?>
                 <li class="nav-item" id="menu_store">

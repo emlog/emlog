@@ -348,6 +348,8 @@ return [
     'plugin' => '插件',
     'system' => '系统',
     'data' => '数据',
+    'data_orders' => '订单',
+    'data_credits' => '积分',
     'setting' => '设置',
     'store' => '应用商店',
 

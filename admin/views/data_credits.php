@@ -1,16 +1,10 @@
 <?php defined('EMLOG_ROOT') || exit('access denied!'); ?>
 <?= FlashMsg::renderDataAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data'); ?></h1>
+    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_credits'); ?></h1>
     <?php if ($uid > 0): ?>
         <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary shadow-sm mt-4">查看全部用户</a>
     <?php endif; ?>
-</div>
-<div class="panel-heading mb-3">
-    <ul class="nav nav-pills">
-        <li class="nav-item"><a class="nav-link" href="./data.php">商品订单</a></li>
-        <li class="nav-item"><a class="nav-link active" href="./data.php?action=credits">积分记录</a></li>
-    </ul>
 </div>
 <?php if (!empty($targetUser)): ?>
     <div class="alert alert-info py-2 mb-3">
@@ -90,9 +84,9 @@
 <div class="page"><?= $pageurl ?></div>
 <script>
     $(function() {
-        $("#menu_category_sys").addClass('active');
-        $("#menu_sys").addClass('show');
-        $("#menu_data").addClass('active');
+        $("#menu_category_data").addClass('active');
+        $("#menu_data").addClass('show');
+        $("#menu_data_credits").addClass('active');
         setTimeout(hideActived, 3600);
     });
 </script>

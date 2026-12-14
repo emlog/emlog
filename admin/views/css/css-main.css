@@ -1685,6 +1685,20 @@ textarea.form-control {
     transition: color 0.18s ease;
 }
 
+.sidebar .nav-item .nav-link i.em-icon-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.sidebar .nav-item .nav-link i.em-icon-svg svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+    fill: currentColor;
+}
+
 /* 悬停状态 (Hover) - 纯净半透明背景高亮，无浮动/位移 */
 .sidebar .nav-item:not(.emlog_title) .nav-link:hover {
     background-color: rgba(255, 255, 255, 0.14) !important;
