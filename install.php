@@ -743,6 +743,7 @@ INSERT INTO {$db_prefix}options (option_name, option_value) VALUES
 ('hide_menu_dashboard','n'),
 ('hide_menu_comment','n'),
 ('hide_menu_twitter','n'),
+('hide_menu_data','n'),
 ('admin_media_perpage_num','24'),
 ('admin_article_perpage_num','20'),
 ('admin_user_perpage_num','20'),

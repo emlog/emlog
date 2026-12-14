@@ -32,6 +32,8 @@ if (empty($action)) {
     $conf_hide_menu_comment = $hide_menu_comment == 'y' ? 'checked="checked"' : '';
     $hide_menu_twitter = isset($hide_menu_twitter) ? $hide_menu_twitter : 'n';
     $conf_hide_menu_twitter = $hide_menu_twitter == 'y' ? 'checked="checked"' : '';
+    $hide_menu_data = isset($hide_menu_data) ? $hide_menu_data : 'n';
+    $conf_hide_menu_data = $hide_menu_data == 'y' ? 'checked="checked"' : '';
 
     $ex1 = $ex2 = $ex3 = $ex4 = '';
     if ($rss_output_fulltext == 'y') {
@@ -194,6 +196,7 @@ if ($action == 'save') {
         'hide_menu_dashboard' => Input::postStrVar('hide_menu_dashboard', 'n'),
         'hide_menu_comment'   => Input::postStrVar('hide_menu_comment', 'n'),
         'hide_menu_twitter'   => Input::postStrVar('hide_menu_twitter', 'n'),
+        'hide_menu_data'      => Input::postStrVar('hide_menu_data', 'n'),
     ];
 
     if (in_array($language, ['zh_CN', 'en_US'])) {

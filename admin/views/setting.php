@@ -187,6 +187,10 @@
                                 <input class="custom-control-input menu-hide-checkbox" type="checkbox" value="y" name="hide_menu_twitter" id="hide_menu_twitter" data-name="<?= _lang('twitter'); ?>" <?= $conf_hide_menu_twitter ?> />
                                 <label class="custom-control-label" for="hide_menu_twitter"><?= _lang('twitter'); ?></label>
                             </div>
+                            <div class="custom-control custom-switch mb-3">
+                                <input class="custom-control-input menu-hide-checkbox" type="checkbox" value="y" name="hide_menu_data" id="hide_menu_data" data-name="<?= _lang('data'); ?>" <?= $conf_hide_menu_data ?> />
+                                <label class="custom-control-label" for="hide_menu_data"><?= _lang('data'); ?></label>
+                            </div>
                         </div>
                         <div class="modal-footer border-0">
                             <button type="button" class="btn btn-sm btn-light" data-dismiss="modal"><?= _lang('cancel'); ?></button>

@@ -108,6 +108,7 @@
                 <li class="nav-item" id="menu_category_ext">
                     <a class="nav-link" href="plugin.php"><i class="icofont-plugin"></i><span><?= _lang('plugin') ?></span></a>
                 </li>
+                <?php if (!Option::isMenuHidden('data')): ?>
                 <li class="nav-item" id="menu_category_data">
                     <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#menu_data" aria-expanded="true" aria-controls="menu_data">
                         <i class="em-icon-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 A8 3 0 1 0 20 6 A8 3 0 1 0 4 6 Z M4 7.8 V12 A8 3 0 0 0 20 12 V7.8 A8 3 0 0 1 4 7.8 Z M4 13.8 V18 A8 3 0 0 0 20 18 V13.8 A8 3 0 0 1 4 13.8 Z"/></svg></i><span><?= _lang('data') ?></span>
@@ -120,6 +121,7 @@
                         </div>
                     </div>
                 </li>
+                <?php endif; ?>
                 <li class="nav-item" id="menu_setting">
                     <a class="nav-link" href="setting.php"><i class="icofont-options"></i><span><?= _lang('setting') ?></span></a>
                 </li>
