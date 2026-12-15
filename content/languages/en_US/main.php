@@ -406,7 +406,7 @@ return [
     'rss_output_abstract' => 'Summary',
     'rss_feed_url' => 'RSS Feed URL (For RSS readers)',
     'rss_url' => 'RSS URL',
-    'full_text_search' => 'Full Text Search (May affect performance with many articles)',
+    'full_text_search' => 'Frontend Full Text Search (May affect performance with many articles)',
     'wysiwyg_editor_tip' => 'Switch to WYSIWYG Editor',
     'install_tinymce_plugin' => 'Install TinyMCE Editor Plugin',
     'upload_setting' => 'Upload Settings',

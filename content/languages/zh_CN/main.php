@@ -406,7 +406,7 @@ return [
     'rss_output_abstract' => '摘要',
     'rss_feed_url' => 'RSS订阅地址 (用于RSS阅读器订阅站点内容)',
     'rss_url' => 'RSS订阅地址',
-    'full_text_search' => '全文搜索（文章较多时开启可能会影响站点性能）',
+    'full_text_search' => '前台全文搜索（文章较多时开启可能会影响站点性能）',
     'wysiwyg_editor_tip' => '切换所见即所得编辑器',
     'install_tinymce_plugin' => '安装TinyMCE编辑器插件',
     'upload_setting' => '上传设置',

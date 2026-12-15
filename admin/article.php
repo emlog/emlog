@@ -28,8 +28,8 @@ if (empty($action)) {
     $uid = Input::getIntVar('uid');
     $page = Input::getIntVar('page', 1);
     $keyword = Input::getStrVar('keyword');
-    $field = Input::getStrVar('field', 'all');
-    $field = in_array($field, ['title', 'content', 'all'], true) ? $field : 'all';
+    $field = Input::getStrVar('field', 'title');
+    $field = in_array($field, ['title', 'content', 'all'], true) ? $field : 'title';
     $checked = Input::getStrVar('checked');
     $order = Input::getStrVar('order');
     $perpage_num = Input::getIntVar('perpage_num');
@@ -46,15 +46,15 @@ if (empty($action)) {
         $condition = "and checked='$checked'";
     } elseif ($keyword) {
         switch ($field) {
-            case 'title':
-                $condition = "and title like '%$keyword%'";
+            case 'all':
+                $condition = "and (title like '%$keyword%' or content like '%$keyword%')";
                 break;
             case 'content':
                 $condition = "and content like '%$keyword%'";
                 break;
-            case 'all':
+            case 'title':
             default:
-                $condition = "and (title like '%$keyword%' or content like '%$keyword%')";
+                $condition = "and title like '%$keyword%'";
                 break;
         }
     }
