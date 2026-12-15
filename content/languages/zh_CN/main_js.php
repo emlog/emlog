@@ -104,7 +104,7 @@ return [
     'loading_history' => '正在加载历史记录...',
     'load_history_failed' => '加载历史记录失败',
     'stop_streaming' => '停止',
-    'connect_error' => '连接出错，可能是模型配置或者网络问题',
+    'connect_error' => '连接出错，可能是模型配置、网络问题或Ai服务账户余额不足',
     'ai_tool_query_database' => '查询/操作数据库',
     'ai_tool_write_article' => '发布文章',
     'ai_tool_update_config' => '修改系统配置',

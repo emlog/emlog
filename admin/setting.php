@@ -516,10 +516,24 @@ if ($action == 'ai') {
     View::output();
 }
 
+/**
+ * 规范化 AI API URL，自动补齐简写的 DeepSeek 接口地址
+ * @param string $url
+ * @return string
+ */
+function normalizeAiApiUrl($url)
+{
+    $url = trim($url);
+    if (preg_match('#^https?://api\.deepseek\.com/?$#i', $url)) {
+        return 'https://api.deepseek.com/v1/chat/completions';
+    }
+    return $url;
+}
+
 if ($action == 'ai_save') {
     LoginAuth::checkToken();
 
-    $aiApiUrl = Input::postStrVar('ai_api_url');
+    $aiApiUrl = normalizeAiApiUrl(Input::postStrVar('ai_api_url'));
     $aiApiKey = Input::postStrVar('ai_api_key');
     $aiModel = Input::postStrVar('ai_model');
     $aiModelType = Input::postStrVar('ai_model_type', 'chat'); // 默认为文本对话模型
@@ -612,7 +626,7 @@ if ($action == 'ai_update') {
 
     $aiModelKey = Input::postStrVar('ai_model_key');
     $aiModel = Input::postStrVar('edit_ai_model');
-    $aiApiUrl = Input::postStrVar('edit_ai_api_url');
+    $aiApiUrl = normalizeAiApiUrl(Input::postStrVar('edit_ai_api_url'));
     $aiApiKey = Input::postStrVar('edit_ai_api_key');
     $aiModelType = Input::postStrVar('ai_model_type', 'chat');
 

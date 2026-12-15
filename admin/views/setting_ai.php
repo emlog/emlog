@@ -55,7 +55,11 @@
                                 </div>
                             </div>
                             <div class="d-flex justify-content-end align-items-center pt-2 border-top">
-                                <?php if (!$isCurrent): ?>
+                                <?php if ($isCurrent): ?>
+                                    <a href="javascript:;" class="btn btn-outline-info btn-sm mr-1" data-toggle="modal" data-target="#aiChatModal">
+                                        <i class="icofont-ui-chat mr-1"></i><?= _lang('test'); ?>
+                                    </a>
+                                <?php else: ?>
                                     <a href="./setting.php?action=ai_model&ai_model_key=<?= $k ?>&model_type=chat" class="btn btn-outline-success btn-sm mr-1">
                                         <i class="icofont-check-circled mr-1"></i><?= _lang('set_as_enabled'); ?>
                                     </a>
@@ -122,7 +126,11 @@
                                 </div>
                             </div>
                             <div class="d-flex justify-content-end align-items-center pt-2 border-top">
-                                <?php if (!$isCurrent): ?>
+                                <?php if ($isCurrent): ?>
+                                    <a href="javascript:;" class="btn btn-outline-info btn-sm mr-1" data-toggle="modal" data-target="#aiImageModal">
+                                        <i class="icofont-image mr-1"></i><?= _lang('test'); ?>
+                                    </a>
+                                <?php else: ?>
                                     <a href="./setting.php?action=ai_model&ai_model_key=<?= $k ?>&model_type=image" class="btn btn-outline-success btn-sm mr-1">
                                         <i class="icofont-check-circled mr-1"></i><?= _lang('set_as_enabled'); ?>
                                     </a>

@@ -104,7 +104,7 @@ return [
     'loading_history' => 'Loading history...',
     'load_history_failed' => 'Failed to load history',
     'stop_streaming' => 'Stop',
-    'connect_error' => 'Connection error, possibly model configuration or network issue',
+    'connect_error' => 'Connection error, possibly model configuration, network issue, or insufficient account balance',
     'ai_tool_query_database' => 'Query/Operate Database',
     'ai_tool_write_article' => 'Publish Article',
     'ai_tool_update_config' => 'Modify System Config',
