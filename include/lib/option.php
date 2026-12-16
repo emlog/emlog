@@ -8,9 +8,9 @@
 
 class Option
 {
-    const EMLOG_VERSION = 'pro 2.6.39';
+    const EMLOG_VERSION = 'pro 2.6.40';
     const EMLOG_DB_VERSION = 102;
-    const EMLOG_VERSION_TIMESTAMP = 1797438080;
+    const EMLOG_VERSION_TIMESTAMP = 1797439001;
     const UPLOADFILE_PATH = '../content/uploadfile/';
     const UPLOADFILE_FULL_PATH = EMLOG_ROOT . '/content/uploadfile/';
 
