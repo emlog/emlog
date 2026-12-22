@@ -131,10 +131,16 @@
                 toolbarIcons: function() {
                     return ["bold", "del", "italic", "quote", "|", "h1", "h2", "h3", "|", "list-ul", "list-ol", "|",
                         "link", "image", "audio", "video", "|", "preview",
-                        "||", "wordCount"
+                        "||", "editorTheme", "wordCount"
                     ];
                 },
                 toolbarCustomIcons: {
+                    editorTheme: '<span class="em-editor-theme-switcher" title="<?= _lang('editor_theme_title') ?>">'
+                        + '<button type="button" class="em-editor-theme-dot" data-theme="light" title="<?= _lang('editor_theme_light') ?>"></button>'
+                        + '<button type="button" class="em-editor-theme-dot" data-theme="soft" title="<?= _lang('editor_theme_soft') ?>"></button>'
+                        + '<button type="button" class="em-editor-theme-dot" data-theme="paper" title="<?= _lang('editor_theme_paper') ?>"></button>'
+                        + '<button type="button" class="em-editor-theme-dot" data-theme="green" title="<?= _lang('editor_theme_green') ?>"></button>'
+                        + '</span>',
                     wordCount: '<span class="editor-word-count" title="<?= _lang('word_count_title') ?>" style="display:inline-block;padding:2px 8px;font-size:12px;color:#888;line-height:24px;user-select:none;"><span id="editor-word-count-num">0</span> <?= _lang('words') ?></span>'
                 },
                 path: "editor.md/lib/",
@@ -154,6 +160,9 @@
                 onload: function() {
                     hooks.doAction("twitter_loaded", this);
                     var _this = this;
+                    if (typeof initEditorThemeSwitcher === 'function') {
+                        initEditorThemeSwitcher("#t");
+                    }
                     updateWordCount(_this.getMarkdown());
                     if (_this.cm) {
                         _this.cm.on("change", function() {
