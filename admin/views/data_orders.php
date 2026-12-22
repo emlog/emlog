@@ -1,7 +1,10 @@
 <?php defined('EMLOG_ROOT') || exit('access denied!'); ?>
 <?= FlashMsg::renderDataAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_orders'); ?></h1>
+    <h1 class="h4 mb-0 text-gray-800">
+        <?= _lang('data_orders'); ?>
+        <span class="badge badge-light border text-muted font-weight-normal align-middle ml-1" style="font-size: 12px;"><?= htmlspecialchars($rangeLabel, ENT_QUOTES, 'UTF-8') ?></span>
+    </h1>
 </div>
 <div class="row mb-3">
     <div class="col-6 col-md-3 mb-2">
@@ -42,6 +45,14 @@
         <form action="data.php" method="get" id="orderFilterForm">
             <input type="hidden" name="action" value="orders">
             <div class="form-inline flex-wrap">
+                <div class="em-date-range-group m-1" role="group" aria-label="Date range">
+                    <button type="button" class="btn <?= $rangePreset === 'all' ? 'active' : '' ?>" data-range="all" data-target-form="orderFilterForm"><?= _lang('range_all') ?></button>
+                    <button type="button" class="btn <?= $rangePreset === 'today' ? 'active' : '' ?>" data-range="today" data-target-form="orderFilterForm"><?= _lang('range_today') ?></button>
+                    <button type="button" class="btn <?= $rangePreset === '7d' ? 'active' : '' ?>" data-range="7d" data-target-form="orderFilterForm"><?= _lang('range_7d') ?></button>
+                    <button type="button" class="btn <?= $rangePreset === '30d' ? 'active' : '' ?>" data-range="30d" data-target-form="orderFilterForm"><?= _lang('range_30d') ?></button>
+                </div>
+                <input type="text" name="start_date" value="<?= htmlspecialchars($startDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('start_date') ?>" title="<?= _lang('start_date') ?>" autocomplete="off">
+                <input type="text" name="end_date" value="<?= htmlspecialchars($endDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('end_date') ?>" title="<?= _lang('end_date') ?>" autocomplete="off">
                 <select name="app_name" class="form-control form-control-sm m-1" onchange="this.form.submit();">
                     <option value=""><?= _lang('order_all_apps') ?></option>
                     <?php foreach ($filterOptions['apps'] as $appOption): ?>
@@ -61,8 +72,6 @@
                         <option value="<?= htmlspecialchars($payOption, ENT_QUOTES, 'UTF-8') ?>" <?= $payType === $payOption ? 'selected' : '' ?>><?= htmlspecialchars($payOption, ENT_QUOTES, 'UTF-8') ?></option>
                     <?php endforeach; ?>
                 </select>
-                <input type="text" name="start_date" value="<?= htmlspecialchars($startDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('start_date') ?>" title="<?= _lang('start_date') ?>" autocomplete="off">
-                <input type="text" name="end_date" value="<?= htmlspecialchars($endDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('end_date') ?>" title="<?= _lang('end_date') ?>" autocomplete="off">
                 <input type="number" min="1" step="1" name="uid" value="<?= $uid > 0 ? (int)$uid : '' ?>" class="form-control form-control-sm m-1" style="width: 110px;" placeholder="<?= _lang('uid_placeholder') ?>">
                 <input type="text" name="order_id" value="<?= htmlspecialchars($orderId, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm m-1" placeholder="<?= _lang('order_id_placeholder') ?>">
                 <button class="btn btn-sm btn-success m-1" type="submit" title="<?= _lang('search') ?>">
@@ -173,6 +182,28 @@
         $("#menu_data_orders").addClass('active');
         $('#orderFilterForm .datepicker').each(function() {
             $(this).data('prev-val', $(this).val());
+        });
+        $('[data-target-form="orderFilterForm"][data-range]').on('click', function() {
+            var range = $(this).data('range');
+            var $form = $('#orderFilterForm');
+            var start = '';
+            var end = '';
+            if (range !== 'all') {
+                var now = new Date();
+                var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+                var fmt = function(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+                end = fmt(now);
+                var s = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (range === '7d') {
+                    s.setDate(s.getDate() - 6);
+                } else if (range === '30d') {
+                    s.setDate(s.getDate() - 29);
+                }
+                start = fmt(s);
+            }
+            $form.find('input[name="start_date"]').val(start);
+            $form.find('input[name="end_date"]').val(end);
+            $form.submit();
         });
         setTimeout(hideActived, 3600);
     });

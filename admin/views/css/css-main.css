@@ -2934,3 +2934,37 @@ textarea.form-control {
     font-size: 0.8125rem;
     padding: 0.25rem 0.75rem;
 }
+
+/* 日期快捷范围分段按钮（与表单控件保持统一圆角、高度和边框风格） */
+.em-date-range-group {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--em-input-bg);
+    border: 1px solid var(--em-input-border);
+    border-radius: var(--em-radius-base);
+    padding: 3px;
+    min-height: calc(1.5em + 1rem + 2px);
+    gap: 2px;
+}
+.em-date-range-group .btn {
+    border: none;
+    border-radius: calc(var(--em-radius-base) - 3px) !important;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #6e707e;
+    background-color: transparent;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+.em-date-range-group .btn:hover {
+    color: #3a3b45;
+    background-color: #eaecf4;
+}
+.em-date-range-group .btn.active {
+    color: #fff;
+    background-color: var(--em-primary);
+}

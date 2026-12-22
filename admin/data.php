@@ -28,6 +28,36 @@ function normalizeDateParam($dateStr)
     return '';
 }
 
+/**
+ * 识别当前日期筛选属于哪个快捷时间范围
+ *
+ * @param string $startDate 开始日期
+ * @param string $endDate 结束日期
+ * @return array 包含 preset 与 label 的数组
+ */
+function resolveDateRangePreset($startDate, $endDate)
+{
+    $startDay = $startDate !== '' ? substr($startDate, 0, 10) : '';
+    $endDay = $endDate !== '' ? substr($endDate, 0, 10) : '';
+    $today = date('Y-m-d');
+    $day7 = date('Y-m-d', strtotime('-6 days'));
+    $day30 = date('Y-m-d', strtotime('-29 days'));
+
+    if ($startDay === '' && $endDay === '') {
+        return array('preset' => 'all', 'label' => _lang('range_all'));
+    }
+    if ($startDay === $today && $endDay === $today) {
+        return array('preset' => 'today', 'label' => _lang('range_today'));
+    }
+    if ($startDay === $day7 && $endDay === $today) {
+        return array('preset' => '7d', 'label' => _lang('range_7d'));
+    }
+    if ($startDay === $day30 && $endDay === $today) {
+        return array('preset' => '30d', 'label' => _lang('range_30d'));
+    }
+    return array('preset' => 'custom', 'label' => _lang('range_custom'));
+}
+
 if (!$action || $action === 'orders') {
     $Order_Model = new Order_Model();
     $orderId = trim(Input::getStrVar('order_id', ''));
@@ -57,6 +87,9 @@ if (!$action || $action === 'orders') {
     $orderSummary = $Order_Model->getOrderSummary($orderId, $filters);
     $orderCount = $orderSummary['count'];
     $filterOptions = $Order_Model->getOrderFilterOptions();
+    $dateRangeInfo = resolveDateRangePreset($startDate, $endDate);
+    $rangePreset = $dateRangeInfo['preset'];
+    $rangeLabel = $dateRangeInfo['label'];
     $hasFilter = ($orderId !== '' || $appName !== '' || $payType !== '' || $status !== '' || $uid > 0 || $startDate !== '' || $endDate !== '');
 
     $queryParams = array();
@@ -113,7 +146,11 @@ if ($action === 'credits') {
     );
 
     $logs = $User_Model->getCreditsLogs($uid, $page, $perPage, $filters);
-    $logCount = $User_Model->getCreditsLogCount($uid, $filters);
+    $creditsSummary = $User_Model->getCreditsSummary($uid, $filters);
+    $logCount = $creditsSummary['count'];
+    $dateRangeInfo = resolveDateRangePreset($startDate, $endDate);
+    $rangePreset = $dateRangeInfo['preset'];
+    $rangeLabel = $dateRangeInfo['label'];
     $actionOptions = $User_Model->getCreditsLogActions();
     $targetUser = $uid > 0 ? $User_Model->getOneUser($uid) : [];
     $hasFilter = ($uid > 0 || $logAction !== '' || $direction !== '' || $remark !== '' || $startDate !== '' || $endDate !== '');

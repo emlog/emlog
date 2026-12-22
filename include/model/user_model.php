@@ -557,6 +557,35 @@ class User_Model
     }
 
     /**
+     * 获取积分变动统计汇总（新增积分、消费积分、净变化、参与人数、变动笔数）
+     *
+     * @param int $uid 用户UID（0表示统计全部用户）
+     * @param array $filters 筛选条件
+     * @return array
+     */
+    public function getCreditsSummary($uid = 0, $filters = array())
+    {
+        $condition = $this->buildCreditsLogWhere($uid, $filters);
+        $sql = "SELECT "
+            . "COUNT(*) AS log_count, "
+            . "COUNT(DISTINCT l.uid) AS user_count, "
+            . "COALESCE(SUM(CASE WHEN l.credits > 0 THEN l.credits ELSE 0 END), 0) AS added, "
+            . "COALESCE(SUM(CASE WHEN l.credits < 0 THEN -l.credits ELSE 0 END), 0) AS consumed "
+            . "FROM $this->table_credits_log l $condition";
+        $data = $this->db->once_fetch_array($sql);
+
+        $added = isset($data['added']) ? (int)$data['added'] : 0;
+        $consumed = isset($data['consumed']) ? (int)$data['consumed'] : 0;
+        return array(
+            'added' => $added,
+            'consumed' => $consumed,
+            'net' => $added - $consumed,
+            'users' => isset($data['user_count']) ? (int)$data['user_count'] : 0,
+            'count' => isset($data['log_count']) ? (int)$data['log_count'] : 0,
+        );
+    }
+
+    /**
      * 获取积分日志中出现过的变动类型列表
      *
      * @return array
