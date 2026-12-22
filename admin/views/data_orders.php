@@ -1,10 +1,7 @@
 <?php defined('EMLOG_ROOT') || exit('access denied!'); ?>
 <?= FlashMsg::renderDataAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h4 mb-0 text-gray-800">
-        <?= _lang('data_orders'); ?>
-        <span class="badge badge-light border text-muted font-weight-normal align-middle ml-1" style="font-size: 12px;"><?= htmlspecialchars($rangeLabel, ENT_QUOTES, 'UTF-8') ?></span>
-    </h1>
+    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_orders'); ?></h1>
 </div>
 <div class="row mb-3">
     <div class="col-6 col-md-3 mb-2">

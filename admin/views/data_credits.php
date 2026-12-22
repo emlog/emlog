@@ -1,10 +1,7 @@
 <?php defined('EMLOG_ROOT') || exit('access denied!'); ?>
 <?= FlashMsg::renderDataAlerts(); ?>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h4 mb-0 text-gray-800">
-        <?= _lang('data_credits'); ?>
-        <span class="badge badge-light border text-muted font-weight-normal align-middle ml-1" style="font-size: 12px;"><?= htmlspecialchars($rangeLabel, ENT_QUOTES, 'UTF-8') ?></span>
-    </h1>
+    <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_credits'); ?></h1>
     <?php if ($uid > 0): ?>
         <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary shadow-sm mt-2 mt-sm-0"><?= _lang('credits_view_all_users') ?></a>
     <?php endif; ?>
