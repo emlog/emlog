@@ -2968,3 +2968,140 @@ textarea.form-control {
     color: #fff;
     background-color: var(--em-primary);
 }
+
+/* ==========================================================================
+   Editor.md Color Themes & Switcher (编辑器配色方案与切换控件)
+   ========================================================================== */
+.em-editor-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+    height: 28px;
+    line-height: 28px;
+    vertical-align: middle;
+}
+.em-editor-theme-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.18);
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    display: inline-block;
+    vertical-align: middle;
+}
+.em-editor-theme-dot:hover {
+    transform: scale(1.18);
+}
+.em-editor-theme-dot.active {
+    border-color: var(--em-primary);
+    box-shadow: 0 0 0 2px rgba(78, 115, 223, 0.28);
+    transform: scale(1.12);
+}
+.em-editor-theme-dot[data-theme="soft"] { background: #eef1f7; }
+.em-editor-theme-dot[data-theme="paper"] { background: #f3ece0; }
+.em-editor-theme-dot[data-theme="green"] { background: #e5efe2; }
+.em-editor-theme-dot[data-theme="light"] { background: #ffffff; }
+
+/* 主题变量定义（默认为 soft 柔和冷灰） */
+.editormd[data-editor-theme="soft"] {
+    --ed-bg: #f7f8fb;
+    --ed-preview-bg: #fbfcfe;
+    --ed-toolbar-bg: #f1f3f9;
+    --ed-border: #e3e6f0;
+    --ed-text: #2d3748;
+    --ed-muted: #64748b;
+    --ed-cursor: #2d3748;
+    --ed-selection: rgba(78, 115, 223, 0.18);
+    --ed-code-bg: #eceff5;
+}
+.editormd[data-editor-theme="paper"] {
+    --ed-bg: #f8f4ec;
+    --ed-preview-bg: #fcf9f3;
+    --ed-toolbar-bg: #f1ebe0;
+    --ed-border: #e4dccd;
+    --ed-text: #3a332b;
+    --ed-muted: #7a6f61;
+    --ed-cursor: #3a332b;
+    --ed-selection: rgba(180, 140, 80, 0.22);
+    --ed-code-bg: #ede7da;
+}
+.editormd[data-editor-theme="green"] {
+    --ed-bg: #f0f5ee;
+    --ed-preview-bg: #f6faf5;
+    --ed-toolbar-bg: #e6efe3;
+    --ed-border: #d5e2d2;
+    --ed-text: #2c3a2f;
+    --ed-muted: #5f7263;
+    --ed-cursor: #2c3a2f;
+    --ed-selection: rgba(94, 150, 99, 0.2);
+    --ed-code-bg: #e4eee1;
+}
+.editormd[data-editor-theme="light"] {
+    --ed-bg: #ffffff;
+    --ed-preview-bg: #ffffff;
+    --ed-toolbar-bg: #ffffff;
+    --ed-border: #ddd;
+    --ed-text: #333333;
+    --ed-muted: #777777;
+    --ed-cursor: #333333;
+    --ed-selection: #d7d4f0;
+    --ed-code-bg: #f6f8fa;
+}
+
+/* 应用主题变量到编辑器各区域 */
+.editormd[data-editor-theme] {
+    border-color: var(--ed-border);
+    background-color: var(--ed-bg);
+}
+.editormd[data-editor-theme] .editormd-toolbar {
+    background-color: var(--ed-toolbar-bg);
+    border-bottom-color: var(--ed-border);
+}
+.editormd[data-editor-theme] .editormd-menu > li > a {
+    color: var(--ed-muted);
+    border-color: transparent;
+}
+.editormd[data-editor-theme] .editormd-menu > li > a:hover,
+.editormd[data-editor-theme] .editormd-menu > li > a.active {
+    background-color: rgba(127, 138, 160, 0.14);
+    border-color: var(--ed-border);
+    color: var(--ed-text);
+}
+.editormd[data-editor-theme] .editormd-menu > li.divider {
+    border-right-color: var(--ed-border);
+}
+.editormd[data-editor-theme] .CodeMirror {
+    background-color: var(--ed-bg);
+    color: var(--ed-text);
+}
+.editormd[data-editor-theme] .CodeMirror-gutters {
+    background-color: var(--ed-toolbar-bg);
+    border-right-color: var(--ed-border);
+}
+.editormd[data-editor-theme] .CodeMirror-cursor {
+    border-left-color: var(--ed-cursor);
+}
+.editormd[data-editor-theme] .CodeMirror-selected {
+    background-color: var(--ed-selection) !important;
+}
+.editormd[data-editor-theme] .CodeMirror pre.CodeMirror-placeholder {
+    color: var(--ed-muted);
+}
+.editormd[data-editor-theme] .editormd-preview,
+.editormd[data-editor-theme] .editormd-preview-container,
+.editormd[data-editor-theme] .editormd-html-textarea {
+    background-color: var(--ed-preview-bg) !important;
+    color: var(--ed-text);
+}
+.editormd[data-editor-theme] .markdown-body {
+    color: var(--ed-text);
+}
+.editormd[data-editor-theme] .markdown-body code,
+.editormd[data-editor-theme] .markdown-body pre {
+    background-color: var(--ed-code-bg);
+    color: var(--ed-text);
+}

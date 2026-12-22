@@ -1668,4 +1668,59 @@ function initSearchableSortDropdown(container) {
 window.initSearchableSort = initSearchableSortDropdown;
 window.initSearchableSortDropdown = initSearchableSortDropdown;
 
+/**
+ * 应用编辑器配色主题并同步圆点激活状态
+ *
+ * @param {string} editorSelector 编辑器容器选择器（如 #logcontent）
+ * @param {string} theme 主题标识：soft | paper | green | light
+ */
+function applyEditorTheme(editorSelector, theme) {
+    var allowed = ['light', 'soft', 'paper', 'green'];
+    if (allowed.indexOf(theme) === -1) {
+        theme = 'light';
+    }
+    var $editor = $(editorSelector);
+    if (!$editor.length) {
+        return;
+    }
+    $editor.attr('data-editor-theme', theme);
+    $editor.find('.em-editor-theme-dot').removeClass('active');
+    $editor.find('.em-editor-theme-dot[data-theme="' + theme + '"]').addClass('active');
+    try {
+        window.localStorage.setItem('em_editor_theme', theme);
+    } catch (e) {
+        // 忽略无痕模式等存储不可用情况
+    }
+}
+
+/**
+ * 初始化编辑器配色主题切换控件（默认经典纯白，记忆用户偏好）
+ *
+ * @param {string} editorSelector 编辑器容器选择器（如 #logcontent）
+ */
+function initEditorThemeSwitcher(editorSelector) {
+    var $editor = $(editorSelector);
+    if (!$editor.length) {
+        return;
+    }
+    var saved = 'light';
+    try {
+        var val = window.localStorage.getItem('em_editor_theme');
+        if (val) {
+            saved = val;
+        }
+    } catch (e) {
+        saved = 'light';
+    }
+    applyEditorTheme(editorSelector, saved);
+    $editor.off('click.editorTheme', '.em-editor-theme-dot').on('click.editorTheme', '.em-editor-theme-dot', function (e) {
+        e.preventDefault();
+        var theme = $(this).data('theme');
+        applyEditorTheme(editorSelector, theme);
+    });
+}
+
+window.applyEditorTheme = applyEditorTheme;
+window.initEditorThemeSwitcher = initEditorThemeSwitcher;
+
 
