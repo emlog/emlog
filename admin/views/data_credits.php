@@ -3,35 +3,39 @@
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_credits'); ?></h1>
     <?php if ($uid > 0): ?>
-        <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary shadow-sm mt-4">查看全部用户</a>
+        <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary shadow-sm mt-4"><?= _lang('credits_view_all_users') ?></a>
     <?php endif; ?>
 </div>
 <?php if (!empty($targetUser)): ?>
     <div class="alert alert-info py-2 mb-3">
-        当前筛选用户：<?= htmlspecialchars(!empty($targetUser['nickname']) ? $targetUser['nickname'] : $targetUser['username'], ENT_QUOTES, 'UTF-8') ?> (UID: <?= $uid ?>)
+        <?= _lang('credits_filter_user') ?>: <?= htmlspecialchars(!empty($targetUser['nickname']) ? $targetUser['nickname'] : $targetUser['username'], ENT_QUOTES, 'UTF-8') ?> (UID: <?= (int)$uid ?>)
     </div>
 <?php endif; ?>
 <div class="card shadow mb-4">
     <div class="card-header py-3">
-        <div class="row justify-content-between align-items-center">
-            <div class="col-auto">
-                <span class="small text-muted">共 <?= $logCount ?> 条记录</span>
-                <?php if ($uid > 0): ?>
-                    <a href="data.php?action=credits" class="btn btn-sm btn-outline-secondary ml-2">查看全部</a>
-                <?php endif; ?>
+        <form action="data.php" method="get" id="creditsFilterForm">
+            <input type="hidden" name="action" value="credits">
+            <div class="form-inline flex-wrap">
+                <select name="log_action" class="form-control form-control-sm m-1" onchange="this.form.submit();">
+                    <option value=""><?= _lang('credits_all_actions') ?></option>
+                    <?php foreach ($actionOptions as $actionOption): ?>
+                        <option value="<?= htmlspecialchars($actionOption, ENT_QUOTES, 'UTF-8') ?>" <?= $logAction === $actionOption ? 'selected' : '' ?>><?= htmlspecialchars($actionOption, ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <select name="direction" class="form-control form-control-sm m-1" onchange="this.form.submit();">
+                    <option value=""><?= _lang('credits_all_directions') ?></option>
+                    <option value="in" <?= $direction === 'in' ? 'selected' : '' ?>><?= _lang('credits_direction_in') ?></option>
+                    <option value="out" <?= $direction === 'out' ? 'selected' : '' ?>><?= _lang('credits_direction_out') ?></option>
+                </select>
+                <input type="text" name="start_date" value="<?= htmlspecialchars($startDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('start_date') ?>" title="<?= _lang('start_date') ?>" autocomplete="off">
+                <input type="text" name="end_date" value="<?= htmlspecialchars($endDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('end_date') ?>" title="<?= _lang('end_date') ?>" autocomplete="off">
+                <input type="text" name="remark" value="<?= htmlspecialchars($remark, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm m-1" placeholder="<?= _lang('credits_remark_placeholder') ?>">
+                <input type="number" min="1" step="1" name="uid" value="<?= $uid > 0 ? (int)$uid : '' ?>" class="form-control form-control-sm m-1" style="width: 110px;" placeholder="<?= _lang('uid_placeholder') ?>">
+                <button class="btn btn-sm btn-success m-1" type="submit" title="<?= _lang('search') ?>">
+                    <i class="icofont-search-2"></i>
+                </button>
             </div>
-            <form action="data.php" method="get" class="col-auto">
-                <input type="hidden" name="action" value="credits">
-                <div class="form-inline search-inputs-nowrap">
-                    <input type="number" min="1" step="1" name="uid" value="<?= $uid > 0 ? $uid : '' ?>" class="form-control form-control-sm m-1" placeholder="输入用户UID搜索">
-                    <div class="input-group-append">
-                        <button class="btn btn-sm btn-success" type="submit">
-                            <i class="icofont-search-2"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
+        </form>
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -39,17 +43,17 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>用户</th>
-                        <th>变动类型</th>
-                        <th>变动<?= _lang('credits') ?></th>
-                        <th>说明</th>
-                        <th>时间</th>
+                        <th><?= _lang('user') ?></th>
+                        <th><?= _lang('credits_action_type') ?></th>
+                        <th><?= _lang('credits_change_amount') ?></th>
+                        <th><?= _lang('credits_remark') ?></th>
+                        <th><?= _lang('time') ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($logs)): ?>
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-4">暂无积分变动记录</td>
+                            <td colspan="6" class="text-center text-muted py-4"><?= _lang('credits_empty') ?></td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($logs as $val): ?>
@@ -64,8 +68,8 @@
                             <tr>
                                 <td><?= $val['id'] ?></td>
                                 <td>
-                                    <a href="data.php?action=credits&uid=<?= $val['uid'] ?>"><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></a>
-                                    <span class="small text-muted">(ID:<?= $val['uid'] ?>)</span>
+                                    <a href="data.php?action=credits&uid=<?= (int)$val['uid'] ?>"><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></a>
+                                    <span class="small text-muted">(ID:<?= (int)$val['uid'] ?>)</span>
                                 </td>
                                 <td><code><?= htmlspecialchars($val['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
                                 <td>
@@ -82,11 +86,22 @@
     </div>
 </div>
 <div class="page"><?= $pageurl ?></div>
+<div class="text-center small mb-3"><?= _lang('total') ?> <?= (int)$logCount ?></div>
 <script>
+    function onDatepickerClose(dateText, inst) {
+        var $input = $(inst.input);
+        if ($input.closest('#creditsFilterForm').length && dateText !== $input.data('prev-val')) {
+            $input.data('prev-val', dateText);
+            document.getElementById('creditsFilterForm').submit();
+        }
+    }
     $(function() {
         $("#menu_category_data").addClass('active');
         $("#menu_data").addClass('show');
         $("#menu_data_credits").addClass('active');
+        $('#creditsFilterForm .datepicker').each(function() {
+            $(this).data('prev-val', $(this).val());
+        });
         setTimeout(hideActived, 3600);
     });
 </script>

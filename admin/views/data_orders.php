@@ -3,27 +3,73 @@
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h4 mb-0 text-gray-800"><?= _lang('data_orders'); ?></h1>
 </div>
+<div class="row mb-3">
+    <div class="col-6 col-md-3 mb-2">
+        <div class="card shadow-sm h-100 py-2">
+            <div class="card-body py-1 px-3">
+                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1"><?= _lang('order_total_count') ?></div>
+                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= (int)$orderSummary['count'] ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+        <div class="card shadow-sm h-100 py-2">
+            <div class="card-body py-1 px-3">
+                <div class="text-xs font-weight-bold text-success text-uppercase mb-1"><?= _lang('order_total_paid') ?></div>
+                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= number_format($orderSummary['pay_total'], 2) ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+        <div class="card shadow-sm h-100 py-2">
+            <div class="card-body py-1 px-3">
+                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1"><?= _lang('order_total_refund') ?></div>
+                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= number_format($orderSummary['refund_total'], 2) ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+        <div class="card shadow-sm h-100 py-2">
+            <div class="card-body py-1 px-3">
+                <div class="text-xs font-weight-bold text-info text-uppercase mb-1"><?= _lang('order_net_income') ?></div>
+                <div class="h5 mb-0 font-weight-bold text-gray-800"><?= number_format($orderSummary['net_income'], 2) ?></div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="card shadow mb-4">
     <div class="card-header py-3">
-        <div class="row justify-content-between align-items-center">
-            <div class="col-auto">
-                <span class="small text-muted">共 <?= $orderCount ?> 条订单</span>
-                <?php if ($orderId !== ''): ?>
-                    <a href="data.php?action=orders" class="btn btn-sm btn-outline-secondary ml-2">查看全部</a>
-                <?php endif; ?>
+        <form action="data.php" method="get" id="orderFilterForm">
+            <input type="hidden" name="action" value="orders">
+            <div class="form-inline flex-wrap">
+                <select name="app_name" class="form-control form-control-sm m-1" onchange="this.form.submit();">
+                    <option value=""><?= _lang('order_all_apps') ?></option>
+                    <?php foreach ($filterOptions['apps'] as $appOption): ?>
+                        <option value="<?= htmlspecialchars($appOption, ENT_QUOTES, 'UTF-8') ?>" <?= $appName === $appOption ? 'selected' : '' ?>><?= htmlspecialchars($appOption, ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <select name="status" class="form-control form-control-sm m-1" onchange="this.form.submit();">
+                    <option value=""><?= _lang('order_all_status') ?></option>
+                    <option value="unpaid" <?= $status === 'unpaid' ? 'selected' : '' ?>><?= _lang('order_status_unpaid') ?></option>
+                    <option value="paid" <?= $status === 'paid' ? 'selected' : '' ?>><?= _lang('order_status_paid') ?></option>
+                    <option value="partial_refund" <?= $status === 'partial_refund' ? 'selected' : '' ?>><?= _lang('order_status_partial_refund') ?></option>
+                    <option value="refunded" <?= $status === 'refunded' ? 'selected' : '' ?>><?= _lang('order_status_refunded') ?></option>
+                </select>
+                <select name="pay_type" class="form-control form-control-sm m-1" onchange="this.form.submit();">
+                    <option value=""><?= _lang('order_all_pay_types') ?></option>
+                    <?php foreach ($filterOptions['pay_types'] as $payOption): ?>
+                        <option value="<?= htmlspecialchars($payOption, ENT_QUOTES, 'UTF-8') ?>" <?= $payType === $payOption ? 'selected' : '' ?>><?= htmlspecialchars($payOption, ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <input type="text" name="start_date" value="<?= htmlspecialchars($startDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('start_date') ?>" title="<?= _lang('start_date') ?>" autocomplete="off">
+                <input type="text" name="end_date" value="<?= htmlspecialchars($endDate, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm datepicker m-1" style="width: 155px;" placeholder="<?= _lang('end_date') ?>" title="<?= _lang('end_date') ?>" autocomplete="off">
+                <input type="number" min="1" step="1" name="uid" value="<?= $uid > 0 ? (int)$uid : '' ?>" class="form-control form-control-sm m-1" style="width: 110px;" placeholder="<?= _lang('uid_placeholder') ?>">
+                <input type="text" name="order_id" value="<?= htmlspecialchars($orderId, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm m-1" placeholder="<?= _lang('order_id_placeholder') ?>">
+                <button class="btn btn-sm btn-success m-1" type="submit" title="<?= _lang('search') ?>">
+                    <i class="icofont-search-2"></i>
+                </button>
             </div>
-            <form action="data.php" method="get" class="col-auto">
-                <input type="hidden" name="action" value="orders">
-                <div class="form-inline search-inputs-nowrap">
-                    <input type="text" name="order_id" value="<?= htmlspecialchars($orderId, ENT_QUOTES, 'UTF-8') ?>" class="form-control form-control-sm m-1" placeholder="输入订单号搜索">
-                    <div class="input-group-append">
-                        <button class="btn btn-sm btn-success" type="submit">
-                            <i class="icofont-search-2"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
+        </form>
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -31,35 +77,49 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>订单号</th>
-                        <th>支付流水号</th>
-                        <th>应用</th>
-                        <th>用户</th>
-                        <th>商品</th>
-                        <th>SKU ID</th>
-                        <th>应付金额</th>
-                        <th>实付金额</th>
-                        <th>退款金额</th>
-                        <th>支付方式</th>
-                        <th>创建时间</th>
+                        <th><?= _lang('order_id') ?></th>
+                        <th><?= _lang('order_out_trade_no') ?></th>
+                        <th><?= _lang('order_app') ?></th>
+                        <th><?= _lang('user') ?></th>
+                        <th><?= _lang('order_sku_name') ?></th>
+                        <th><?= _lang('order_sku_id') ?></th>
+                        <th><?= _lang('order_price') ?></th>
+                        <th><?= _lang('order_pay_price') ?></th>
+                        <th><?= _lang('order_refund_amount') ?></th>
+                        <th><?= _lang('status') ?></th>
+                        <th><?= _lang('order_pay_type') ?></th>
+                        <th><?= _lang('create_time') ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($orders)): ?>
                         <tr>
-                            <td colspan="12" class="text-center text-muted py-4">暂无订单数据，使用有售卖功能的插件或者主题可能产生订单数据</td>
+                            <td colspan="13" class="text-center text-muted py-4"><?= _lang('order_empty') ?></td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($orders as $val): ?>
                             <?php
-                            $orderUser = User::getUserByUid($val['order_uid']);
                             $displayName = '';
-                            if (!empty($orderUser['nickname'])) {
-                                $displayName = $orderUser['nickname'];
-                            } elseif (!empty($orderUser['username'])) {
-                                $displayName = $orderUser['username'];
+                            if (!empty($val['user_nickname'])) {
+                                $displayName = $val['user_nickname'];
+                            } elseif (!empty($val['user_username'])) {
+                                $displayName = $val['user_username'];
                             } else {
                                 $displayName = 'UID:' . $val['order_uid'];
+                            }
+                            $statusKey = isset($val['order_status']) ? $val['order_status'] : 'unpaid';
+                            if ($statusKey === 'paid') {
+                                $statusLabel = _lang('order_status_paid');
+                                $statusBadge = 'badge-success';
+                            } elseif ($statusKey === 'partial_refund') {
+                                $statusLabel = _lang('order_status_partial_refund');
+                                $statusBadge = 'badge-warning';
+                            } elseif ($statusKey === 'refunded') {
+                                $statusLabel = _lang('order_status_refunded');
+                                $statusBadge = 'badge-secondary';
+                            } else {
+                                $statusLabel = _lang('order_status_unpaid');
+                                $statusBadge = 'badge-light border';
                             }
                             ?>
                             <tr>
@@ -74,8 +134,8 @@
                                 </td>
                                 <td><?= htmlspecialchars($val['app_name'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>
-                                    <?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?>
-                                    <span class="small text-muted">(ID:<?= $val['order_uid'] ?>)</span>
+                                    <a href="data.php?action=orders&uid=<?= (int)$val['order_uid'] ?>"><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></a>
+                                    <span class="small text-muted">(ID:<?= (int)$val['order_uid'] ?>)</span>
                                 </td>
                                 <td><?= htmlspecialchars($val['sku_name'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= (int)$val['sku_id'] ?></td>
@@ -86,6 +146,7 @@
                                     </span>
                                 </td>
                                 <td><?= number_format($val['refund_amount'], 2) ?></td>
+                                <td><span class="badge <?= $statusBadge ?>"><?= $statusLabel ?></span></td>
                                 <td><?= htmlspecialchars($val['pay_type'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="small"><?= htmlspecialchars($val['create_time'], ENT_QUOTES, 'UTF-8') ?></td>
                             </tr>
@@ -97,11 +158,22 @@
     </div>
 </div>
 <div class="page"><?= $pageurl ?></div>
+<div class="text-center small mb-3"><?= _lang('total') ?> <?= (int)$orderCount ?></div>
 <script>
+    function onDatepickerClose(dateText, inst) {
+        var $input = $(inst.input);
+        if ($input.closest('#orderFilterForm').length && dateText !== $input.data('prev-val')) {
+            $input.data('prev-val', dateText);
+            document.getElementById('orderFilterForm').submit();
+        }
+    }
     $(function() {
         $("#menu_category_data").addClass('active');
         $("#menu_data").addClass('show');
         $("#menu_data_orders").addClass('active');
+        $('#orderFilterForm .datepicker').each(function() {
+            $(this).data('prev-val', $(this).val());
+        });
         setTimeout(hideActived, 3600);
     });
 </script>

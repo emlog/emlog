@@ -13,15 +13,75 @@
 
 require_once 'globals.php';
 
+/**
+ * 校验日期/时间字符串格式是否为 Y-m-d 或 Y-m-d H:i:s
+ *
+ * @param string $dateStr 日期字符串
+ * @return string 合法则返回原值，否则返回空字符串
+ */
+function normalizeDateParam($dateStr)
+{
+    $dateStr = trim($dateStr);
+    if ($dateStr !== '' && preg_match('/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}:\d{2})?$/', $dateStr)) {
+        return $dateStr;
+    }
+    return '';
+}
+
 if (!$action || $action === 'orders') {
     $Order_Model = new Order_Model();
     $orderId = trim(Input::getStrVar('order_id', ''));
+    $appName = trim(Input::getStrVar('app_name', ''));
+    $payType = trim(Input::getStrVar('pay_type', ''));
+    $status = trim(Input::getStrVar('status', ''));
+    $allowedStatuses = array('unpaid', 'paid', 'partial_refund', 'refunded');
+    if (!in_array($status, $allowedStatuses, true)) {
+        $status = '';
+    }
+    $uid = Input::getIntVar('uid', 0);
+    $startDate = normalizeDateParam(Input::getStrVar('start_date', ''));
+    $endDate = normalizeDateParam(Input::getStrVar('end_date', ''));
     $page = Input::getIntVar('page', 1);
     $perPage = 20;
 
-    $orders = $Order_Model->getOrders($page, $perPage, $orderId);
-    $orderCount = $Order_Model->getOrderCount($orderId);
-    $subPage = $orderId !== '' ? '&order_id=' . urlencode($orderId) : '';
+    $filters = array(
+        'app_name' => $appName,
+        'pay_type' => $payType,
+        'status' => $status,
+        'uid' => $uid,
+        'start_date' => $startDate,
+        'end_date' => $endDate,
+    );
+
+    $orders = $Order_Model->getOrders($page, $perPage, $orderId, $filters);
+    $orderSummary = $Order_Model->getOrderSummary($orderId, $filters);
+    $orderCount = $orderSummary['count'];
+    $filterOptions = $Order_Model->getOrderFilterOptions();
+    $hasFilter = ($orderId !== '' || $appName !== '' || $payType !== '' || $status !== '' || $uid > 0 || $startDate !== '' || $endDate !== '');
+
+    $queryParams = array();
+    if ($orderId !== '') {
+        $queryParams['order_id'] = $orderId;
+    }
+    if ($appName !== '') {
+        $queryParams['app_name'] = $appName;
+    }
+    if ($payType !== '') {
+        $queryParams['pay_type'] = $payType;
+    }
+    if ($status !== '') {
+        $queryParams['status'] = $status;
+    }
+    if ($uid > 0) {
+        $queryParams['uid'] = $uid;
+    }
+    if ($startDate !== '') {
+        $queryParams['start_date'] = $startDate;
+    }
+    if ($endDate !== '') {
+        $queryParams['end_date'] = $endDate;
+    }
+    $subPage = !empty($queryParams) ? '&' . http_build_query($queryParams) : '';
     $pageurl = pagination($orderCount, $perPage, $page, "data.php?action=orders{$subPage}&page=");
 
     include View::getAdmView('header');
@@ -33,14 +93,51 @@ if (!$action || $action === 'orders') {
 if ($action === 'credits') {
     $User_Model = new User_Model();
     $uid = Input::getIntVar('uid', 0);
+    $logAction = trim(Input::getStrVar('log_action', ''));
+    $direction = trim(Input::getStrVar('direction', ''));
+    if ($direction !== 'in' && $direction !== 'out') {
+        $direction = '';
+    }
+    $remark = trim(Input::getStrVar('remark', ''));
+    $startDate = normalizeDateParam(Input::getStrVar('start_date', ''));
+    $endDate = normalizeDateParam(Input::getStrVar('end_date', ''));
     $page = Input::getIntVar('page', 1);
     $perPage = 20;
 
-    $logs = $User_Model->getCreditsLogs($uid, $page, $perPage);
-    $logCount = $User_Model->getCreditsLogCount($uid);
-    $targetUser = $uid > 0 ? $User_Model->getOneUser($uid) : [];
+    $filters = array(
+        'action' => $logAction,
+        'direction' => $direction,
+        'remark' => $remark,
+        'start_date' => $startDate,
+        'end_date' => $endDate,
+    );
 
-    $subPage = $uid > 0 ? '&uid=' . $uid : '';
+    $logs = $User_Model->getCreditsLogs($uid, $page, $perPage, $filters);
+    $logCount = $User_Model->getCreditsLogCount($uid, $filters);
+    $actionOptions = $User_Model->getCreditsLogActions();
+    $targetUser = $uid > 0 ? $User_Model->getOneUser($uid) : [];
+    $hasFilter = ($uid > 0 || $logAction !== '' || $direction !== '' || $remark !== '' || $startDate !== '' || $endDate !== '');
+
+    $queryParams = array();
+    if ($uid > 0) {
+        $queryParams['uid'] = $uid;
+    }
+    if ($logAction !== '') {
+        $queryParams['log_action'] = $logAction;
+    }
+    if ($direction !== '') {
+        $queryParams['direction'] = $direction;
+    }
+    if ($remark !== '') {
+        $queryParams['remark'] = $remark;
+    }
+    if ($startDate !== '') {
+        $queryParams['start_date'] = $startDate;
+    }
+    if ($endDate !== '') {
+        $queryParams['end_date'] = $endDate;
+    }
+    $subPage = !empty($queryParams) ? '&' . http_build_query($queryParams) : '';
     $pageurl = pagination($logCount, $perPage, $page, "data.php?action=credits{$subPage}&page=");
 
     include View::getAdmView('header');

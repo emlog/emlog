@@ -467,19 +467,67 @@ class User_Model
     }
 
     /**
+     * 构建积分变更日志查询条件 SQL
+     *
+     * @param int $uid 用户UID（0表示查询全部用户）
+     * @param array $filters 筛选条件（action/direction/remark/start_date/end_date）
+     * @return string WHERE 子句
+     */
+    private function buildCreditsLogWhere($uid = 0, $filters = array())
+    {
+        $conditions = array();
+        $uid = (int)$uid;
+        if ($uid > 0) {
+            $conditions[] = "l.uid = $uid";
+        }
+        if (is_array($filters)) {
+            if (!empty($filters['action'])) {
+                $safeAction = $this->db->escape_string(trim($filters['action']));
+                $conditions[] = "l.action = '$safeAction'";
+            }
+            if (!empty($filters['direction'])) {
+                if ($filters['direction'] === 'in') {
+                    $conditions[] = 'l.credits > 0';
+                } elseif ($filters['direction'] === 'out') {
+                    $conditions[] = 'l.credits < 0';
+                }
+            }
+            if (!empty($filters['remark'])) {
+                $safeRemark = $this->db->escape_string(trim($filters['remark']));
+                $conditions[] = "l.remark LIKE '%$safeRemark%'";
+            }
+            if (!empty($filters['start_date'])) {
+                $startRaw = trim($filters['start_date']);
+                $startTs = strtotime(strpos($startRaw, ' ') !== false ? $startRaw : $startRaw . ' 00:00:00');
+                if ($startTs !== false) {
+                    $conditions[] = 'l.create_time >= ' . (int)$startTs;
+                }
+            }
+            if (!empty($filters['end_date'])) {
+                $endRaw = trim($filters['end_date']);
+                $endTs = strtotime(strpos($endRaw, ' ') !== false ? $endRaw : $endRaw . ' 23:59:59');
+                if ($endTs !== false) {
+                    $conditions[] = 'l.create_time <= ' . (int)$endTs;
+                }
+            }
+        }
+        return empty($conditions) ? '' : 'WHERE ' . implode(' AND ', $conditions);
+    }
+
+    /**
      * 获取积分变更日志列表
      *
      * @param int $uid 用户UID（0表示查询全部用户）
      * @param int $page 页码
      * @param int $perpage_num 每页数量
+     * @param array $filters 筛选条件
      * @return array
      */
-    public function getCreditsLogs($uid = 0, $page = 1, $perpage_num = 20)
+    public function getCreditsLogs($uid = 0, $page = 1, $perpage_num = 20, $filters = array())
     {
-        $uid = (int)$uid;
         $page = max(1, (int)$page);
         $perpage_num = max(1, (int)$perpage_num);
-        $condition = $uid > 0 ? "WHERE l.uid = $uid" : '';
+        $condition = $this->buildCreditsLogWhere($uid, $filters);
         $startId = ($page - 1) * $perpage_num;
         $sql = "SELECT l.*, u.username, u.nickname FROM $this->table_credits_log l LEFT JOIN $this->table u ON l.uid = u.uid $condition ORDER BY l.id DESC LIMIT $startId, $perpage_num";
         $res = $this->db->query($sql);
@@ -498,14 +546,32 @@ class User_Model
      * 获取积分变更日志总数
      *
      * @param int $uid 用户UID（0表示查询全部用户）
+     * @param array $filters 筛选条件
      * @return int
      */
-    public function getCreditsLogCount($uid = 0)
+    public function getCreditsLogCount($uid = 0, $filters = array())
     {
-        $uid = (int)$uid;
-        $condition = $uid > 0 ? "WHERE uid = $uid" : '';
-        $data = $this->db->once_fetch_array("SELECT COUNT(*) AS total FROM $this->table_credits_log $condition");
+        $condition = $this->buildCreditsLogWhere($uid, $filters);
+        $data = $this->db->once_fetch_array("SELECT COUNT(*) AS total FROM $this->table_credits_log l $condition");
         return isset($data['total']) ? (int)$data['total'] : 0;
+    }
+
+    /**
+     * 获取积分日志中出现过的变动类型列表
+     *
+     * @return array
+     */
+    public function getCreditsLogActions()
+    {
+        $actions = array();
+        $res = $this->db->query("SELECT DISTINCT action FROM $this->table_credits_log WHERE action != '' ORDER BY action ASC");
+        while ($row = $this->db->fetch_array($res)) {
+            $act = isset($row['action']) ? trim((string)$row['action']) : '';
+            if ($act !== '') {
+                $actions[] = $act;
+            }
+        }
+        return $actions;
     }
 
     public function updateUserActivityTime($uid)
