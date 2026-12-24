@@ -87,16 +87,57 @@ class LoginAuth
         return $em_hasher->CheckPassword($password, $hash);
     }
 
+    /**
+     * 设置登录认证 Cookie
+     *
+     * 勾选“记住我”时 Cookie 与服务端令牌均保留 12 个月；
+     * 未勾选时浏览器 Cookie 为会话级（expire=0），但服务端令牌仍设置 24 小时有效期，防止令牌永久有效。
+     *
+     * @param string $user_login 登录名
+     * @param bool $persist 是否记住登录状态
+     * @return void
+     */
     public static function setAuthCookie($user_login, $persist = false)
     {
         if ($persist) {
             $expiration = time() + 3600 * 24 * 30 * 12;
+            $cookie_expiration = $expiration;
         } else {
-            $expiration = 0;
+            // 未勾选“记住我”时浏览器 Cookie 为会话级，但服务端令牌仍限制有效期
+            $expiration = time() + 3600 * 24;
+            $cookie_expiration = 0;
         }
         $auth_cookie_name = AUTH_COOKIE_NAME;
         $auth_cookie = self::generateAuthCookie($user_login, $expiration);
-        setcookie($auth_cookie_name, $auth_cookie, $expiration, '/', '', false, true);
+        $is_secure = self::isHttpsRequest();
+        if (PHP_VERSION_ID >= 70300) {
+            setcookie($auth_cookie_name, $auth_cookie, array(
+                'expires' => $cookie_expiration,
+                'path' => '/',
+                'domain' => '',
+                'secure' => $is_secure,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ));
+        } else {
+            setcookie($auth_cookie_name, $auth_cookie, $cookie_expiration, '/; SameSite=Lax', '', $is_secure, true);
+        }
+    }
+
+    /**
+     * 判断当前请求是否为 HTTPS（兼容反向代理）
+     *
+     * @return bool
+     */
+    private static function isHttpsRequest()
+    {
+        if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
+            return true;
+        }
+        if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' && $_SERVER['HTTPS'] !== '') {
+            return true;
+        }
+        return false;
     }
 
     private static function generateAuthCookie($user_login, $expiration)
@@ -112,6 +153,12 @@ class LoginAuth
         return hash_hmac('md5', $data, AUTH_KEY);
     }
 
+    /**
+     * 校验登录认证 Cookie 的格式、有效期、签名及用户状态
+     *
+     * @param string $cookie 认证 Cookie 字符串
+     * @return array|false 校验通过返回用户数据，否则返回 false
+     */
     public static function validateAuthCookie($cookie = '')
     {
         if (empty($cookie)) {
@@ -125,14 +172,15 @@ class LoginAuth
 
         list($username, $expiration, $hmac) = $cookie_elements;
 
-        if (!empty($expiration) && $expiration < time()) {
+        // 拒绝空值、非数字及已过期的令牌（防止 expiration=0 的旧令牌永久有效）
+        if (empty($expiration) || !ctype_digit((string)$expiration) || (int)$expiration < time()) {
             return false;
         }
 
         $key = self::emHash($username . '|' . $expiration);
         $hash = hash_hmac('md5', $username . '|' . $expiration, $key);
 
-        if ($hmac !== $hash) {
+        if (!hash_equals($hash, $hmac)) {
             return false;
         }
 
