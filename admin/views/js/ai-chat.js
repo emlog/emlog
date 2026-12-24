@@ -83,7 +83,9 @@ var AIChat = {
 
         // 清空历史记录
         $('#clear-chat-btn').click(function () {
-            $.post('ai.php?action=clear_history', function () {
+            $.post('ai.php?action=clear_history', {
+                token: typeof em_csrf_token !== 'undefined' ? em_csrf_token : ''
+            }, function () {
                 $('#chat-box').html(self.emptyChatHtml);
                 self.isHistoryLoaded = true;
             });
@@ -468,7 +470,8 @@ var AIChat = {
                 data: {
                     name: name,
                     params: paramsJson,
-                    confirm_code: confirmCode
+                    confirm_code: confirmCode,
+                    token: typeof em_csrf_token !== 'undefined' ? em_csrf_token : ''
                 },
                 dataType: 'json',
                 success: function (response) {

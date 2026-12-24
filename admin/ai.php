@@ -28,6 +28,7 @@ if ($action == 'get_history') {
 }
 
 if ($action == 'clear_history') {
+    LoginAuth::checkToken();
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -135,6 +136,7 @@ if ($action == 'chat_stream') {
 }
 
 if ($action == 'execute_tool') {
+    LoginAuth::checkToken();
     if (!User::isAdmin()) {
         Output::error('权限不足');
     }
