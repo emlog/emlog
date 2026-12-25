@@ -119,6 +119,11 @@ if (!$action || $action === 'orders') {
         $queryParams['end_date'] = $endDate;
     }
     $subPage = !empty($queryParams) ? '&' . http_build_query($queryParams) : '';
+    $returnParams = $queryParams;
+    if ($page > 1) {
+        $returnParams['page'] = $page;
+    }
+    $returnQuery = !empty($returnParams) ? http_build_query($returnParams) : '';
     $pageurl = pagination($orderCount, $perPage, $page, "data.php?action=orders{$subPage}&page=");
 
     include View::getAdmView('header');
@@ -179,6 +184,11 @@ if ($action === 'credits') {
         $queryParams['end_date'] = $endDate;
     }
     $subPage = !empty($queryParams) ? '&' . http_build_query($queryParams) : '';
+    $returnParams = $queryParams;
+    if ($page > 1) {
+        $returnParams['page'] = $page;
+    }
+    $returnQuery = !empty($returnParams) ? http_build_query($returnParams) : '';
     $pageurl = pagination($logCount, $perPage, $page, "data.php?action=credits{$subPage}&page=");
 
     include View::getAdmView('header');
@@ -686,6 +696,53 @@ function checkBOM($contents)
     $charset[2] = substr($contents, 1, 1);
     $charset[3] = substr($contents, 2, 1);
     return ord($charset[1]) == 239 && ord($charset[2]) == 187 && ord($charset[3]) == 191;
+}
+
+if ($action === 'del_orders') {
+    LoginAuth::checkToken();
+    $ids = Input::postIntArray('ids');
+    $redirectParams = buildDataRedirectParams('orders', array('order_id', 'app_name', 'pay_type', 'status', 'uid', 'start_date', 'end_date', 'page'));
+    if (empty($ids)) {
+        FlashMsg::redirectAdmin('data', 'error_no_order', $redirectParams, 'data_flash_messages');
+    }
+    $Order_Model = new Order_Model();
+    $Order_Model->deleteOrdersByIds($ids);
+    FlashMsg::redirectAdmin('data', 'active_del_orders', $redirectParams, 'data_flash_messages');
+}
+
+if ($action === 'del_credits') {
+    LoginAuth::checkToken();
+    $ids = Input::postIntArray('ids');
+    $redirectParams = buildDataRedirectParams('credits', array('uid', 'log_action', 'direction', 'remark', 'start_date', 'end_date', 'page'));
+    if (empty($ids)) {
+        FlashMsg::redirectAdmin('data', 'error_no_credits', $redirectParams, 'data_flash_messages');
+    }
+    $User_Model = new User_Model();
+    $User_Model->deleteCreditsLogsByIds($ids);
+    FlashMsg::redirectAdmin('data', 'active_del_credits', $redirectParams, 'data_flash_messages');
+}
+
+/**
+ * 构建数据管理列表操作后的重定向查询参数，保留原筛选条件与页码
+ *
+ * @param string $action 列表动作名称（orders/credits）
+ * @param array $allowedKeys 允许回传的查询参数键名列表
+ * @return array
+ */
+function buildDataRedirectParams($action, $allowedKeys)
+{
+    $params = array('action' => $action);
+    $returnQuery = Input::postStrVar('return_query', '');
+    if ($returnQuery !== '' && is_array($allowedKeys)) {
+        $parsed = array();
+        parse_str($returnQuery, $parsed);
+        foreach ($allowedKeys as $key) {
+            if (isset($parsed[$key]) && $parsed[$key] !== '') {
+                $params[$key] = (string)$parsed[$key];
+            }
+        }
+    }
+    return $params;
 }
 
 if ($action == 'Cache') {

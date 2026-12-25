@@ -65,7 +65,7 @@ class Shortcut
             ['name' => _lang('setting'), 'url' => 'setting.php'],
         ];
         foreach ($plugins as $val) {
-            if (empty($val) || $val['active'] === 'off' || !$val['Setting'] || in_array($val['Plugin'], ['tips', 'tpl_options'])) {
+            if (empty($val) || empty($val['active']) || !$val['Setting'] || in_array($val['Plugin'], ['tips', 'tpl_options'])) {
                 continue;
             }
             $shortcutAll[] = [

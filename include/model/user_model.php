@@ -652,6 +652,32 @@ class User_Model
         return $actions;
     }
 
+    /**
+     * 按积分日志主键 ID 列表批量删除积分记录
+     *
+     * @param array $ids 积分记录 ID 数组
+     * @return int 实际删除的记录数
+     */
+    public function deleteCreditsLogsByIds($ids)
+    {
+        if (!is_array($ids) || empty($ids)) {
+            return 0;
+        }
+        $cleanIds = array();
+        foreach ($ids as $id) {
+            $id = (int)$id;
+            if ($id > 0) {
+                $cleanIds[$id] = $id;
+            }
+        }
+        if (empty($cleanIds)) {
+            return 0;
+        }
+        $idList = implode(',', $cleanIds);
+        $this->db->query("DELETE FROM $this->table_credits_log WHERE id IN ($idList)");
+        return (int)$this->db->affected_rows();
+    }
+
     public function updateUserActivityTime($uid)
     {
         $uid = (int)$uid;

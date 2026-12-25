@@ -421,4 +421,30 @@ class Order_Model
         $result = $this->db->once_fetch_array($sql);
         return (int)$result['count'];
     }
+
+    /**
+     * 按订单主键 ID 列表批量删除订单
+     *
+     * @param array $ids 订单 ID 数组
+     * @return int 实际删除的记录数
+     */
+    public function deleteOrdersByIds($ids)
+    {
+        if (!is_array($ids) || empty($ids)) {
+            return 0;
+        }
+        $cleanIds = array();
+        foreach ($ids as $id) {
+            $id = (int)$id;
+            if ($id > 0) {
+                $cleanIds[$id] = $id;
+            }
+        }
+        if (empty($cleanIds)) {
+            return 0;
+        }
+        $idList = implode(',', $cleanIds);
+        $this->db->query(sprintf("DELETE FROM `%s` WHERE id IN (%s)", $this->table, $idList));
+        return (int)$this->db->affected_rows();
+    }
 }

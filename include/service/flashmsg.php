@@ -412,6 +412,10 @@ class FlashMsg
             'error_e' => array('type' => 'danger', 'text' => _lang('invalid_backup_file')),
             'error_f' => array('type' => 'danger', 'text' => _lang('zip_not_support_export')),
             'active_mc' => array('type' => 'success', 'text' => _lang('cache_update_success')),
+            'active_del_orders' => array('type' => 'success', 'text' => _lang('delete_success')),
+            'error_no_order' => array('type' => 'danger', 'text' => _lang('select_operate_order')),
+            'active_del_credits' => array('type' => 'success', 'text' => _lang('delete_success')),
+            'error_no_credits' => array('type' => 'danger', 'text' => _lang('select_operate_credits')),
         );
         return self::renderAlertsByMap($sessionKey, $alertMap);
     }

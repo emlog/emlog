@@ -89,11 +89,12 @@ $summaryCount = isset($creditsSummary['count']) ? (int)$creditsSummary['count'] 
         </form>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover dataTable no-footer">
-                <thead>
-                    <tr>
-                        <th>ID</th>
+        <form action="data.php?action=del_credits" method="post" name="form_credits" id="form_credits">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover dataTable no-footer">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="checkAllItem" /></th>
                         <th><?= _lang('user') ?></th>
                         <th><?= _lang('credits_action_type') ?></th>
                         <th><?= _lang('credits_change_amount') ?></th>
@@ -101,11 +102,11 @@ $summaryCount = isset($creditsSummary['count']) ? (int)$creditsSummary['count'] 
                         <th><?= _lang('time') ?></th>
                     </tr>
                 </thead>
-                <tbody>
-                    <?php if (empty($logs)): ?>
-                        <tr>
-                            <td colspan="6" class="text-center text-muted py-4"><?= _lang('credits_empty') ?></td>
-                        </tr>
+                    <tbody class="checkboxContainer">
+                        <?php if (empty($logs)): ?>
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4"><?= _lang('credits_empty') ?></td>
+                            </tr>
                     <?php else: ?>
                         <?php foreach ($logs as $val): ?>
                             <?php
@@ -117,7 +118,7 @@ $summaryCount = isset($creditsSummary['count']) ? (int)$creditsSummary['count'] 
                             $creditsText = ($isPositive ? '+' : '') . $val['credits'];
                             ?>
                             <tr>
-                                <td><?= $val['id'] ?></td>
+                                <td style="width: 19px;"><input type="checkbox" name="ids[]" value="<?= (int)$val['id'] ?>" class="ids" /></td>
                                 <td>
                                     <a href="data.php?action=credits&uid=<?= (int)$val['uid'] ?>"><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></a>
                                     <span class="small text-muted">(ID:<?= (int)$val['uid'] ?>)</span>
@@ -131,14 +132,43 @@ $summaryCount = isset($creditsSummary['count']) ? (int)$creditsSummary['count'] 
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
+                    </tbody>
+                </table>
+            </div>
+            <input name="token" id="token" value="<?= LoginAuth::genToken() ?>" type="hidden" />
+            <input name="return_query" value="<?= htmlspecialchars($returnQuery, ENT_QUOTES, 'UTF-8') ?>" type="hidden" />
+            <?php if (!empty($logs)): ?>
+                <div class="form-inline">
+                    <button type="button" class="btn btn-outline-secondary btn-sm mr-2" id="selectAllBtn"><?= _lang('select_all') ?></button>
+                    <div class="btn-group">
+                        <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false"><?= _lang('operation') ?></button>
+                        <div class="dropdown-menu">
+                            <a href="javascript:batchDelCredits();" class="dropdown-item text-danger"><?= _lang('delete') ?></a>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </form>
     </div>
 </div>
 <div class="page"><?= $pageurl ?></div>
 <div class="text-center small mb-3"><?= _lang('total') ?> <?= (int)$logCount ?></div>
 <script>
+    /**
+     * 批量删除选中的积分记录
+     *
+     * @returns {void}
+     */
+    function batchDelCredits() {
+        if (getChecked('ids') === false) {
+            infoAlert('<?= _lang('select_operate_credits') ?>');
+            return;
+        }
+        delAlert2('', '<?= _lang('delete_credits_confirm') ?>', function() {
+            $("#form_credits").submit();
+        });
+    }
+
     function onDatepickerClose(dateText, inst) {
         var $input = $(inst.input);
         if ($input.closest('#creditsFilterForm').length && dateText !== $input.data('prev-val')) {

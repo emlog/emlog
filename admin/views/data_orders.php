@@ -78,11 +78,12 @@
         </form>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover dataTable no-footer">
-                <thead>
-                    <tr>
-                        <th>ID</th>
+        <form action="data.php?action=del_orders" method="post" name="form_orders" id="form_orders">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover dataTable no-footer">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="checkAllItem" /></th>
                         <th><?= _lang('order_id') ?></th>
                         <th><?= _lang('order_out_trade_no') ?></th>
                         <th><?= _lang('order_app') ?></th>
@@ -97,11 +98,11 @@
                         <th><?= _lang('create_time') ?></th>
                     </tr>
                 </thead>
-                <tbody>
-                    <?php if (empty($orders)): ?>
-                        <tr>
-                            <td colspan="13" class="text-center text-muted py-4"><?= _lang('order_empty') ?></td>
-                        </tr>
+                    <tbody class="checkboxContainer">
+                        <?php if (empty($orders)): ?>
+                            <tr>
+                                <td colspan="13" class="text-center text-muted py-4"><?= _lang('order_empty') ?></td>
+                            </tr>
                     <?php else: ?>
                         <?php foreach ($orders as $val): ?>
                             <?php
@@ -129,7 +130,7 @@
                             }
                             ?>
                             <tr>
-                                <td><?= $val['id'] ?></td>
+                                <td style="width: 19px;"><input type="checkbox" name="ids[]" value="<?= (int)$val['id'] ?>" class="ids" /></td>
                                 <td><code><?= htmlspecialchars($val['order_id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                                 <td>
                                     <?php if (!empty($val['out_trade_no'])): ?>
@@ -158,14 +159,43 @@
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
+                    </tbody>
+                </table>
+            </div>
+            <input name="token" id="token" value="<?= LoginAuth::genToken() ?>" type="hidden" />
+            <input name="return_query" value="<?= htmlspecialchars($returnQuery, ENT_QUOTES, 'UTF-8') ?>" type="hidden" />
+            <?php if (!empty($orders)): ?>
+                <div class="form-inline">
+                    <button type="button" class="btn btn-outline-secondary btn-sm mr-2" id="selectAllBtn"><?= _lang('select_all') ?></button>
+                    <div class="btn-group">
+                        <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false"><?= _lang('operation') ?></button>
+                        <div class="dropdown-menu">
+                            <a href="javascript:batchDelOrders();" class="dropdown-item text-danger"><?= _lang('delete') ?></a>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </form>
     </div>
 </div>
 <div class="page"><?= $pageurl ?></div>
 <div class="text-center small mb-3"><?= _lang('total') ?> <?= (int)$orderCount ?></div>
 <script>
+    /**
+     * 批量删除选中的订单记录
+     *
+     * @returns {void}
+     */
+    function batchDelOrders() {
+        if (getChecked('ids') === false) {
+            infoAlert('<?= _lang('select_operate_order') ?>');
+            return;
+        }
+        delAlert2('', '<?= _lang('delete_order_confirm') ?>', function() {
+            $("#form_orders").submit();
+        });
+    }
+
     function onDatepickerClose(dateText, inst) {
         var $input = $(inst.input);
         if ($input.closest('#orderFilterForm').length && dateText !== $input.data('prev-val')) {
