@@ -20,11 +20,18 @@
                     </select>
                 </div>
             </div>
-            <form action="user.php" method="get">
-                <div class="form-inline search-inputs-nowrap">
-                    <input type="text" name="keyword" value="<?= htmlspecialchars($keyword) ?>" class="form-control m-1 small" placeholder="<?= _lang('search_user_placeholder') ?>">
+            <form action="user.php" method="get" class="mt-2 mt-md-0">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <select name="field" class="custom-select bg-light text-secondary border-right-0" style="border-top-right-radius: 0; border-bottom-right-radius: 0; cursor: pointer; width: auto; min-width: 78px; padding-left: 0.65rem; padding-right: 1.85rem;">
+                            <option value="email" <?= (empty($field) || $field === 'email') ? 'selected' : '' ?>><?= _lang('email') ?></option>
+                            <option value="nickname" <?= ($field === 'nickname') ? 'selected' : '' ?>><?= _lang('nickname') ?></option>
+                            <option value="username" <?= ($field === 'username') ? 'selected' : '' ?>><?= _lang('username') ?></option>
+                        </select>
+                    </div>
+                    <input type="text" name="keyword" value="<?= htmlspecialchars($keyword) ?>" class="form-control" placeholder="<?= _lang('search_user_placeholder') ?>" aria-label="Search" style="max-width: 200px;">
                     <div class="input-group-append">
-                        <button class="btn btn-sm btn-success" type="submit">
+                        <button class="btn btn-success" type="submit">
                             <i class="icofont-search-2"></i>
                         </button>
                     </div>
@@ -41,7 +48,7 @@
                             <th><input type="checkbox" id="checkAllItem" /></th>
                             <th><?= _lang('avatar') ?></th>
                             <th><?= _lang('nickname') ?></th>
-                            <th><?= _lang('email') ?></th>
+                            <th><?= _lang('email') ?>/<?= _lang('username') ?></th>
                             <th><?= _lang('login_ip') ?></th>
                             <th><?= _lang('active_time') ?></th>
                             <th><?= _lang('create_time') ?></th>
@@ -73,7 +80,12 @@
                                     <span class="small mr-2"><?= _lang('article') ?>:<a href="article.php?uid=<?= $val['uid'] ?>"><?= $user_log_num ?></a></span>
                                     <span class="small"> <?= _lang('credits') ?>:<a href="data.php?action=credits&uid=<?= $val['uid'] ?>"><?= $val['credits'] ?></a></span>
                                 </td>
-                                <td><?= $val['email'] ?></td>
+                                <td>
+                                    <div><?= $val['email'] ?></div>
+                                    <?php if (!empty($val['login'])): ?>
+                                        <div class="small text-muted"><?= $val['login'] ?></div>
+                                    <?php endif ?>
+                                </td>
                                 <td><?= $val['ip'] ?></td>
                                 <td><?= $val['update_time'] ?></td>
                                 <td class="small"><?= $val['create_time'] ?></td>

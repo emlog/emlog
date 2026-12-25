@@ -885,7 +885,7 @@ return [
     'order_update' => '最近活跃',
     'order_admin' => '管理优先',
     'order_forbid' => '禁用优先',
-    'search_user_placeholder' => '输入邮箱或用户昵称搜索...',
+    'search_user_placeholder' => '搜索用户...',
     'login_ip' => '登录IP',
     'active_time' => '活跃时间',
     'create_time' => '创建时间',

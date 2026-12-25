@@ -885,7 +885,7 @@ return [
     'order_update' => 'Recently Active',
     'order_admin' => 'Admin First',
     'order_forbid' => 'Banned First',
-    'search_user_placeholder' => 'Search by email or nickname...',
+    'search_user_placeholder' => 'Search users...',
     'login_ip' => 'Login IP',
     'active_time' => 'Last Active',
     'create_time' => 'Joined',

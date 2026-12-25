@@ -23,6 +23,32 @@ class User_Model
     }
 
     /**
+     * 构建用户列表筛选条件 SQL
+     *
+     * @param string $email 邮箱关键词
+     * @param string $nickname 昵称关键词
+     * @param string $username 用户名关键词
+     * @return string SQL 条件片段
+     */
+    private function buildUserSearchCondition($email = '', $nickname = '', $username = '')
+    {
+        $condition = '';
+        if ($email !== '') {
+            $safeEmail = $this->db->escape_string($email);
+            $condition .= " and email like '%$safeEmail%'";
+        }
+        if ($nickname !== '') {
+            $safeNickname = $this->db->escape_string($nickname);
+            $condition .= " and nickname like '%$safeNickname%'";
+        }
+        if ($username !== '') {
+            $safeUsername = $this->db->escape_string($username);
+            $condition .= " and username like '%$safeUsername%'";
+        }
+        return $condition;
+    }
+
+    /**
      * 获取用户列表
      *
      * @param string $email 邮箱
@@ -30,17 +56,13 @@ class User_Model
      * @param string $order 排序规则
      * @param int $page 页码
      * @param int $perpage_num 每页数量
+     * @param string $username 用户名
      * @return array 用户列表数组
      */
-    public function getUsers($email = '', $nickname = '', $order = '', $page = 1, $perpage_num = 20)
+    public function getUsers($email = '', $nickname = '', $order = '', $page = 1, $perpage_num = 20, $username = '')
     {
-        $condition = $limit = '';
-        if ($email) {
-            $condition = " and email like '$email%'";
-        }
-        if ($nickname) {
-            $condition = " and nickname like '%$nickname%'";
-        }
+        $condition = $this->buildUserSearchCondition($email, $nickname, $username);
+        $limit = '';
         if ($page) {
             $startId = ($page - 1) * $perpage_num;
             $limit = "LIMIT $startId, " . $perpage_num;
@@ -421,15 +443,17 @@ class User_Model
         return isset($data['total']) && $data['total'] > 0;
     }
 
-    public function getUserCount($email = '', $nickname = '')
+    /**
+     * 获取符合条件的用户总数
+     *
+     * @param string $email 邮箱
+     * @param string $nickname 昵称
+     * @param string $username 用户名
+     * @return int|string 用户总数
+     */
+    public function getUserCount($email = '', $nickname = '', $username = '')
     {
-        $condition = '';
-        if ($email) {
-            $condition = " and email like '$email%'";
-        }
-        if ($nickname) {
-            $condition = " and nickname like '%$nickname%'";
-        }
+        $condition = $this->buildUserSearchCondition($email, $nickname, $username);
         $data = $this->db->once_fetch_array("SELECT COUNT(*) AS total FROM $this->table where 1=1 $condition");
         return $data['total'];
     }

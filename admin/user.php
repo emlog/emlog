@@ -18,14 +18,25 @@ $User_Model = new User_Model();
 if (empty($action)) {
     $page = Input::getIntVar('page', 1);
     $keyword = Input::getStrVar('keyword');
+    $field = Input::getStrVar('field', 'email');
+    $field = in_array($field, ['email', 'nickname', 'username'], true) ? $field : 'email';
     $order = Input::getStrVar('order');
     $perpage_num = Input::getIntVar('perpage_num');
 
-    $email = $nickname = '';
-    if (filter_var($keyword, FILTER_VALIDATE_EMAIL)) {
-        $email = $keyword;
-    } else {
-        $nickname = $keyword;
+    $email = $nickname = $username = '';
+    if ($keyword !== '') {
+        switch ($field) {
+            case 'nickname':
+                $nickname = $keyword;
+                break;
+            case 'username':
+                $username = $keyword;
+                break;
+            case 'email':
+            default:
+                $email = $keyword;
+                break;
+        }
     }
 
     if ($perpage_num > 0) {
@@ -37,12 +48,12 @@ if (empty($action)) {
         $perPage = $admin_user_perpage_num ? $admin_user_perpage_num : 20;
     }
 
-    $users = $User_Model->getUsers($email, $nickname, $order, $page, $perPage);
-    $userCount = $User_Model->getUserCount($email, $nickname);
+    $users = $User_Model->getUsers($email, $nickname, $order, $page, $perPage, $username);
+    $userCount = $User_Model->getUserCount($email, $nickname, $username);
 
     $subPage = '';
     foreach ($_GET as $key => $val) {
-        if (in_array($key, ['keyword', 'order', 'perpage_num'])) {
+        if (in_array($key, ['keyword', 'field', 'order', 'perpage_num'])) {
             $subPage .= '&' . urlencode($key) . '=' . urlencode($val);
         }
     }
