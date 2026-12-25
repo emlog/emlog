@@ -224,15 +224,64 @@ class User_Model
         $this->db->query("update $this->table set $upStr where uid=$uid");
     }
 
+    /**
+     * 根据邮箱获取用户信息（逐字节忽略 ASCII 大小写精确匹配，防止数据库排序规则重音折叠）
+     *
+     * @param string $mail 邮箱地址
+     * @return array|false 用户信息或 false
+     */
+    public function getUserDataByEmail($mail)
+    {
+        $mail = trim($mail);
+        if (empty($mail)) {
+            return false;
+        }
+        $escapedMail = $this->db->escape_string($mail);
+        $res = $this->db->query("SELECT * FROM $this->table WHERE email = '$escapedMail'");
+        $ret = false;
+        while ($row = $this->db->fetch_array($res)) {
+            if (isset($row['email']) && strtolower($row['email']) === strtolower($mail)) {
+                $ret = $row;
+                break;
+            }
+        }
+        if (!$ret) {
+            return false;
+        }
+        $userData = [];
+        $userData['nickname'] = htmlspecialchars($ret['nickname']);
+        $userData['username'] = htmlspecialchars($ret['username']);
+        $userData['password'] = $ret['password'];
+        $userData['uid'] = $ret['uid'];
+        $userData['role'] = $ret['role'];
+        $userData['photo'] = $ret['photo'];
+        $userData['email'] = $ret['email'];
+        $userData['em_phone'] = isset($ret['em_phone']) ? htmlspecialchars($ret['em_phone']) : '';
+        $userData['em_name'] = isset($ret['em_name']) ? htmlspecialchars($ret['em_name']) : '';
+        $userData['em_id_num'] = isset($ret['em_id_num']) ? htmlspecialchars($ret['em_id_num']) : '';
+        $userData['description'] = $ret['description'];
+        $userData['ip'] = $ret['ip'];
+        $userData['credits'] = (int)$ret['credits'];
+        $userData['create_time'] = $ret['create_time'];
+        $userData['update_time'] = $ret['update_time'];
+        $userData['state'] = (int)$ret['state'];
+        return $userData;
+    }
+
+    /**
+     * 根据邮箱更新用户信息（先精确匹配用户ID，防止数据库排序规则误更新其他账户）
+     *
+     * @param array $userData 用户数据
+     * @param string $mail 邮箱地址
+     * @return void
+     */
     public function updateUserByMail($userData, $mail)
     {
-        $timestamp = time();
-        $Item = ["update_time=$timestamp"];
-        foreach ($userData as $key => $data) {
-            $Item[] = "$key='$data'";
+        $user = $this->getUserDataByEmail($mail);
+        if (!$user || empty($user['uid'])) {
+            return;
         }
-        $upStr = implode(',', $Item);
-        $this->db->query("update $this->table set $upStr where email='$mail'");
+        $this->updateUser($userData, (int)$user['uid']);
     }
 
     /**

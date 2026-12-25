@@ -59,10 +59,11 @@ class Notice
     /**
      * 发送找回密码邮件验证码。
      *
-     * @param string $mail 邮箱地址
+     * @param string $mail 邮箱地址（应为数据库中登记的邮箱）
+     * @param int $uid 用户ID
      * @return bool
      */
-    public static function sendResetMailCode($mail)
+    public static function sendResetMailCode($mail, $uid = 0)
     {
         if (!self::smtpServerReady()) {
             return false;
@@ -73,6 +74,12 @@ class Notice
         $randCode = getRandStr(6, false, true);
         $_SESSION['mail_code'] = $randCode;
         $_SESSION['mail'] = $mail;
+        $uid = (int)$uid;
+        if ($uid > 0) {
+            $_SESSION['reset_uid'] = $uid;
+        } else {
+            unset($_SESSION['reset_uid']);
+        }
 
         $title = _lang('notice_reset_mail_code_title');
         $content = self::buildMailCodeContent($randCode);

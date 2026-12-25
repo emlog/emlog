@@ -485,14 +485,21 @@ if ($action == 'doreset') {
         }
         FlashMsg::redirectAccount('reset', 'err_ckcode');
     }
-    if (!$mail || !$User_Model->isMailExist($mail)) {
+    if (!$mail || !checkMail($mail)) {
+        if ($resp === 'json') {
+            Output::error(_lang('reg_email_error'));
+        }
+        FlashMsg::redirectAccount('reset', 'error_mail');
+    }
+    $userData = $User_Model->getUserDataByEmail($mail);
+    if (!$userData || empty($userData['email']) || strtolower($userData['email']) !== strtolower($mail)) {
         if ($resp === 'json') {
             Output::error(_lang('reg_email_error'));
         }
         FlashMsg::redirectAccount('reset', 'error_mail');
     }
 
-    $ret = Notice::sendResetMailCode($mail);
+    $ret = Notice::sendResetMailCode($userData['email'], (int)$userData['uid']);
     if ($ret) {
         if ($resp === 'json') {
             Output::ok();
@@ -550,8 +557,15 @@ if ($action == 'doreset2') {
     if (!isset($_SESSION)) {
         session_start();
     }
-    $mail = isset($_SESSION['mail']) ? $_SESSION['mail'] : '';
-    $User_Model->updateUserByMail(['password' => $passwd], $mail);
+    $reset_uid = isset($_SESSION['reset_uid']) ? (int)$_SESSION['reset_uid'] : 0;
+    unset($_SESSION['reset_uid'], $_SESSION['mail']);
+    if ($reset_uid <= 0) {
+        if ($resp === 'json') {
+            Output::error(_lang('email_code_error'));
+        }
+        FlashMsg::redirectAccount('reset2', 'err_mail_code');
+    }
+    $User_Model->updateUser(['password' => $passwd], $reset_uid);
     if ($resp === 'json') {
         Output::ok();
     }
