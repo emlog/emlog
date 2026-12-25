@@ -2997,9 +2997,8 @@ textarea.form-control {
     transform: scale(1.18);
 }
 .em-editor-theme-dot.active {
-    border-color: var(--em-primary);
-    box-shadow: 0 0 0 2px rgba(78, 115, 223, 0.28);
-    transform: scale(1.12);
+    border-color: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 .em-editor-theme-dot[data-theme="paper"] { background: #f3ece0; }
 .em-editor-theme-dot[data-theme="green"] { background: #e5efe2; }

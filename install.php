@@ -389,7 +389,7 @@ if (!$act) {
                     <div class="terms-summary"><?= _langInstall('terms_summary') ?></div>
                     <label class="terms-agree-wrap" for="agree_terms">
                         <input type="checkbox" name="agree_terms" id="agree_terms" value="1" required>
-                        <span><?= _langInstall('terms_agree') ?> <a href="TERMS.md" target="_blank" rel="noopener noreferrer"><?= _langInstall('terms_doc_name') ?></a><?= _langInstall('terms_agree_suffix') ?></span>
+                        <span><?= _langInstall('terms_agree') ?> <a href="TERMS.md" target="_blank" rel="noopener noreferrer"><?= _langInstall('terms_doc_name') ?></a></span>
                     </label>
                 </div>
                 <div class="next_btn">
