@@ -13,6 +13,10 @@
 
 require_once 'globals.php';
 
+if (!User::isAdmin()) {
+    emMsg(_lang('user_group_no_permission'), './');
+}
+
 $plugin = Input::getStrVar("plugin");
 
 if (empty($action) && empty($plugin)) {

@@ -490,6 +490,7 @@ return [
     'user_group_intro_1' => '注册用户：可以发文投稿、管理自己的文章、微语、图文资源',
     'user_group_intro_2' => '内容编辑：负责全站文章、资源、评论等内容的管理',
     'user_group_intro_3' => '管理员：拥有站点全部管理权限，可以管理用户、进行系统设置等',
+    'user_group_no_permission' => '你所在的用户组无法使用该功能，请联系管理员',
 
     // Setting - Mail
     'mail_service' => '邮件服务',
@@ -937,7 +938,6 @@ return [
     'words' => '字',
     'word_count_title' => '字数统计',
     'editor_theme_title' => '编辑器配色',
-    'editor_theme_soft' => '柔和冷灰',
     'editor_theme_paper' => '暖纸米白',
     'editor_theme_green' => '淡绿护眼',
     'editor_theme_light' => '经典纯白',

@@ -1672,10 +1672,10 @@ window.initSearchableSortDropdown = initSearchableSortDropdown;
  * 应用编辑器配色主题并同步圆点激活状态
  *
  * @param {string} editorSelector 编辑器容器选择器（如 #logcontent）
- * @param {string} theme 主题标识：soft | paper | green | light
+ * @param {string} theme 主题标识：light | paper | green
  */
 function applyEditorTheme(editorSelector, theme) {
-    var allowed = ['light', 'soft', 'paper', 'green'];
+    var allowed = ['light', 'paper', 'green'];
     if (allowed.indexOf(theme) === -1) {
         theme = 'light';
     }

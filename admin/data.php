@@ -13,6 +13,10 @@
 
 require_once 'globals.php';
 
+if (!User::isAdmin()) {
+    emMsg(_lang('user_group_no_permission'), './');
+}
+
 /**
  * 校验日期/时间字符串格式是否为 Y-m-d 或 Y-m-d H:i:s
  *

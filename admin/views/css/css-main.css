@@ -3001,23 +3001,11 @@ textarea.form-control {
     box-shadow: 0 0 0 2px rgba(78, 115, 223, 0.28);
     transform: scale(1.12);
 }
-.em-editor-theme-dot[data-theme="soft"] { background: #eef1f7; }
 .em-editor-theme-dot[data-theme="paper"] { background: #f3ece0; }
 .em-editor-theme-dot[data-theme="green"] { background: #e5efe2; }
 .em-editor-theme-dot[data-theme="light"] { background: #ffffff; }
 
-/* 主题变量定义（默认为 soft 柔和冷灰） */
-.editormd[data-editor-theme="soft"] {
-    --ed-bg: #f7f8fb;
-    --ed-preview-bg: #fbfcfe;
-    --ed-toolbar-bg: #f1f3f9;
-    --ed-border: #e3e6f0;
-    --ed-text: #2d3748;
-    --ed-muted: #64748b;
-    --ed-cursor: #2d3748;
-    --ed-selection: rgba(78, 115, 223, 0.18);
-    --ed-code-bg: #eceff5;
-}
+/* 主题变量定义（默认为 light 经典纯白） */
 .editormd[data-editor-theme="paper"] {
     --ed-bg: #f8f4ec;
     --ed-preview-bg: #fcf9f3;
@@ -3043,7 +3031,7 @@ textarea.form-control {
 .editormd[data-editor-theme="light"] {
     --ed-bg: #ffffff;
     --ed-preview-bg: #ffffff;
-    --ed-toolbar-bg: #ffffff;
+    --ed-toolbar-bg: #f1f3f9;
     --ed-border: #ddd;
     --ed-text: #333333;
     --ed-muted: #777777;

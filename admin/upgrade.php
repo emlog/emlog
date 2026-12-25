@@ -13,6 +13,10 @@
 
 require_once 'globals.php';
 
+if (!User::isAdmin()) {
+    emMsg(_lang('user_group_no_permission'), './');
+}
+
 if ($action === 'check_update') {
     if (defined('OFFLINE_MODE') && OFFLINE_MODE === true) {
         header('Content-Type: application/json; charset=UTF-8');

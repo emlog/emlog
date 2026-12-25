@@ -490,6 +490,7 @@ return [
     'user_group_intro_1' => 'Registered User: Can post articles, microblogs, manage own articles and media',
     'user_group_intro_2' => 'Editor: Manage all articles, media, and comments',
     'user_group_intro_3' => 'Administrator: Full access, manage users and system settings',
+    'user_group_no_permission' => 'Your user group does not have permission to use this feature. Please contact the administrator.',
 
     // Setting - Mail
     'mail_service' => 'Mail Service',
@@ -936,7 +937,6 @@ return [
     'words' => 'words',
     'word_count_title' => 'Word Count',
     'editor_theme_title' => 'Editor Theme',
-    'editor_theme_soft' => 'Soft Gray',
     'editor_theme_paper' => 'Warm Paper',
     'editor_theme_green' => 'Soft Green',
     'editor_theme_light' => 'Pure White',

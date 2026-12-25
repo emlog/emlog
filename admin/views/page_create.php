@@ -164,7 +164,6 @@
                 color: '<a href="javascript:;" title="<?= _lang('text_color') ?>" class="editormd-color-btn"><i class="fa fa-paint-brush" name="color"></i></a>',
                 editorTheme: '<span class="em-editor-theme-switcher" title="<?= _lang('editor_theme_title') ?>">'
                     + '<button type="button" class="em-editor-theme-dot" data-theme="light" title="<?= _lang('editor_theme_light') ?>"></button>'
-                    + '<button type="button" class="em-editor-theme-dot" data-theme="soft" title="<?= _lang('editor_theme_soft') ?>"></button>'
                     + '<button type="button" class="em-editor-theme-dot" data-theme="paper" title="<?= _lang('editor_theme_paper') ?>"></button>'
                     + '<button type="button" class="em-editor-theme-dot" data-theme="green" title="<?= _lang('editor_theme_green') ?>"></button>'
                     + '</span>',

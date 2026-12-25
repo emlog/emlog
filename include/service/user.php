@@ -198,10 +198,10 @@ class User
             $writer_allowed[] = 'twitter';
         }
         if (ROLE === self::ROLE_WRITER && !in_array($request_uri, $writer_allowed)) {
-            emMsg('你所在的用户组无法使用该功能，请联系管理员', './');
+            emMsg(_lang('user_group_no_permission'), './');
         }
         if (ROLE === self::ROLE_EDITOR && !in_array($request_uri, ['article', 'twitter', 'media', 'blogger', 'comment', 'index', 'article_save', 'plugin_user'])) {
-            emMsg('你所在的用户组无法使用该功能，请联系管理员', './');
+            emMsg(_lang('user_group_no_permission'), './');
         }
     }
 
