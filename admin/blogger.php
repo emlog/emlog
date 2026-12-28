@@ -94,7 +94,7 @@ if ($action === 'change_email') {
         Output::error(_lang('email_exists'));
     }
 
-    if (!User::checkMailCode($mail_code)) {
+    if (!User::checkMailCode($mail_code, $email)) {
         Output::error(_lang('captcha_error'));
     }
 

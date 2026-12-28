@@ -289,7 +289,7 @@ if ($action == 'dosignup') {
         }
         FlashMsg::redirectAccount('signup', 'err_ckcode');
     }
-    if (Option::get('email_code') === 'y' && !User::checkMailCode($mail_code)) {
+    if (Option::get('email_code') === 'y' && !User::checkMailCode($mail_code, $mail)) {
         if ($resp === 'json') {
             Output::error(_lang('email_code_error'));
         }

@@ -27,6 +27,7 @@ class Notice
         $randCode = getRandStr(6, false, true);
         $_SESSION['mail_code'] = $randCode;
         $_SESSION['mail'] = $mail;
+        $_SESSION['mail_code_time'] = time();
         unset($_SESSION['reset_uid'], $_SESSION['reset_mail_code'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
 
         $title = _lang('notice_reg_mail_code_title');
@@ -51,6 +52,7 @@ class Notice
         $randCode = getRandStr(6, false, true);
         $_SESSION['mail_code'] = $randCode;
         $_SESSION['mail'] = $mail;
+        $_SESSION['mail_code_time'] = time();
         unset($_SESSION['reset_uid'], $_SESSION['reset_mail_code'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
 
         $title = _lang('notice_verify_mail_code_title');

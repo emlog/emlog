@@ -104,14 +104,31 @@ class User
         return true;
     }
 
-    static function checkMailCode($mail_code)
+    /**
+     * 校验邮件验证码（可选校验绑定邮箱一致性与有效期）
+     *
+     * @param string $mail_code 验证码
+     * @param string $mail 目标邮箱地址（传入时强制与 Session 中绑定邮箱匹配）
+     * @return bool
+     */
+    static function checkMailCode($mail_code, $mail = '')
     {
         if (!isset($_SESSION)) {
             session_start();
         }
         $session_code = isset($_SESSION['mail_code']) ? $_SESSION['mail_code'] : '';
-        unset($_SESSION['mail_code']);
-        if (!$mail_code || $mail_code !== $session_code) {
+        $session_mail = isset($_SESSION['mail']) ? $_SESSION['mail'] : '';
+        $session_time = isset($_SESSION['mail_code_time']) ? (int)$_SESSION['mail_code_time'] : 0;
+        unset($_SESSION['mail_code'], $_SESSION['mail'], $_SESSION['mail_code_time']);
+
+        // 若记录了发送时间，则限制验证码有效期为 15 分钟
+        if ($session_time > 0 && time() - $session_time > 900) {
+            return false;
+        }
+        if (empty($mail_code) || empty($session_code) || !hash_equals($session_code, $mail_code)) {
+            return false;
+        }
+        if ($mail !== '' && (empty($session_mail) || strtolower($mail) !== strtolower($session_mail))) {
             return false;
         }
         return true;
