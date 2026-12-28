@@ -304,18 +304,27 @@ if ($action == 'operate_log') {
             emDirect("./article.php?draft=$draft");
             break;
         case 'top':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             foreach ($logs as $val) {
                 $Log_Model->updateLog(array('top' => 'y'), $val);
             }
             FlashMsg::redirectWithFlash('./article.php', array('draft' => $draft), 'article_flash_messages', 'active_up');
             break;
         case 'sortop':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             foreach ($logs as $val) {
                 $Log_Model->updateLog(array('sortop' => 'y'), $val);
             }
             FlashMsg::redirectWithFlash('./article.php', array('draft' => $draft), 'article_flash_messages', 'active_up');
             break;
         case 'notop':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             foreach ($logs as $val) {
                 $Log_Model->updateLog(array('top' => 'n', 'sortop' => 'n'), $val);
             }

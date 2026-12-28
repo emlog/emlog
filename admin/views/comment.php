@@ -19,6 +19,7 @@
     </div>
 <?php endif ?>
 <form action="comment.php?action=batch_operation" method="post" name="form_com" id="form_com">
+    <input name="token" value="<?= LoginAuth::genToken() ?>" type="hidden" />
     <div class="card shadow mb-4">
         <div class="card-body">
             <div class="table-responsive">

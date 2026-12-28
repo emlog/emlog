@@ -111,6 +111,11 @@ class Api_Controller
 
         if ($this->curUid) {
             $author_uid = $this->curUid;
+            $role = isset($this->curUserInfo['role']) ? $this->curUserInfo['role'] : '';
+            if (!User::haveEditPermission($role)) {
+                $top = 'n';
+                $sortop = 'n';
+            }
         }
 
         $checked = 'y';

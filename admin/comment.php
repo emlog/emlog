@@ -86,6 +86,7 @@ if ($action === 'pub') {
 }
 
 if ($action === 'batch_operation') {
+    LoginAuth::checkToken();
     $operate = Input::postStrVar('operate');
     $comments = Input::postIntArray('com', []);
 
@@ -105,15 +106,24 @@ if ($action === 'batch_operation') {
             FlashMsg::redirectAdmin('comment', 'active_hide');
             break;
         case 'pub':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             $Comment_Model->batchComment('showcom', $comments);
             $CACHE->updateCache(array('sta', 'comment'));
             FlashMsg::redirectAdmin('comment', 'active_show');
             break;
         case 'top':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             $Comment_Model->batchComment('top', $comments);
             FlashMsg::redirectAdmin('comment', 'active_top');
             break;
         case 'untop':
+            if (!User::haveEditPermission()) {
+                emMsg('权限不足！', './');
+            }
             $Comment_Model->batchComment('untop', $comments);
             FlashMsg::redirectAdmin('comment', 'active_untop');
             break;

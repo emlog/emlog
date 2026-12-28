@@ -81,8 +81,6 @@ $logData = [
     'author'       => $author,
     'sortid'       => $sort,
     'date'         => $postDate,
-    'top '         => $top,
-    'sortop '      => $sortop,
     'allow_remark' => $allow_remark,
     'hide'         => $ishide,
     'checked'      => $checked,
@@ -90,6 +88,15 @@ $logData = [
     'link'         => $link,
     'template'     => $template,
 ];
+
+// 仅管理员和内容编辑可设置文章置顶状态；普通用户新建文章默认不置顶，编辑时保留原状态
+if (User::haveEditPermission()) {
+    $logData['top '] = $top;
+    $logData['sortop '] = $sortop;
+} elseif ($blogid <= 0) {
+    $logData['top '] = 'n';
+    $logData['sortop '] = 'n';
+}
 
 // 每日发文限制
 if (Article::hasReachedDailyPostLimit()) {
