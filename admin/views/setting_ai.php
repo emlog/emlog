@@ -237,6 +237,7 @@
         $('[data-model-type]').click(function() {
             var modelType = $(this).data('model-type');
             $('#addModelModal #ai_model_type').val(modelType);
+            renderAiProviderPresets(modelType);
             if (modelType === 'image') {
                 $('#addModelModal .modal-title').text('<?= _lang('add_image_model'); ?>');
                 $('#more-config-details').html(getImageModelExamples());
@@ -245,12 +246,112 @@
                 $('#more-config-details').html(getChatModelExamples());
             }
         });
+
+        $('#ai_provider_preset').on('change', function() {
+            var presetUrl = $(this).val();
+            if (presetUrl) {
+                $('#ai_api_url').val(presetUrl);
+            }
+        });
+
+        $('#ai_api_url').on('input change', function() {
+            syncAiProviderPresetSelect();
+        });
     });
+
+    /**
+     * 按模型类型获取服务商预设列表
+     * @param {string} modelType
+     * @returns {Array}
+     */
+    function getAiProviderPresets(modelType) {
+        if (modelType === 'image') {
+            return [{
+                    label: '硅基流动',
+                    url: 'https://api.siliconflow.cn/v1/images/generations'
+                },
+                {
+                    label: '智谱',
+                    url: 'https://open.bigmodel.cn/api/paas/v4/images/generations'
+                },
+                {
+                    label: '火山引擎 - 豆包AI',
+                    url: 'https://ark.cn-beijing.volces.com/api/v3/images/generations'
+                },
+                {
+                    label: 'OpenAI DALL-E',
+                    url: 'https://api.openai.com/v1/images/generations'
+                }
+            ];
+        }
+        return [{
+                label: '雨云',
+                url: 'https://ai.rainyun.com/v1/chat/completions'
+            },
+            {
+                label: 'DeepSeek',
+                url: 'https://api.deepseek.com/v1/chat/completions'
+            },
+            {
+                label: '硅基流动',
+                url: 'https://api.siliconflow.cn/v1/chat/completions'
+            },
+            {
+                label: '智谱',
+                url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions'
+            },
+            {
+                label: '阿里百炼 - 通义大模型',
+                url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
+            },
+            {
+                label: '火山引擎 - 火山方舟（豆包AI）',
+                url: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions'
+            }
+        ];
+    }
+
+    /**
+     * 根据模型类型渲染添加弹窗中的“服务商预设”下拉选项
+     * @param {string} modelType
+     */
+    function renderAiProviderPresets(modelType) {
+        var $select = $('#ai_provider_preset');
+        var presets = getAiProviderPresets(modelType);
+        $select.empty();
+        $select.append($('<option>', {
+            value: '',
+            text: '自定义'
+        }));
+        for (var i = 0; i < presets.length; i++) {
+            $select.append($('<option>', {
+                value: presets[i].url,
+                text: presets[i].label
+            }));
+        }
+        syncAiProviderPresetSelect();
+    }
+
+    /**
+     * 当用户手动编辑 API URL 时，同步“服务商预设”下拉选中状态
+     */
+    function syncAiProviderPresetSelect() {
+        var currentUrl = ($('#ai_api_url').val() || '').trim();
+        var matched = '';
+        $('#ai_provider_preset option').each(function() {
+            var val = $(this).val();
+            if (val && val === currentUrl) {
+                matched = val;
+                return false;
+            }
+        });
+        $('#ai_provider_preset').val(matched);
+    }
 
     // 获取文本对话模型示例配置
     function getChatModelExamples() {
         return `
-            <a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank">RainYun</a><br>
+            <a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank">雨云</a><br>
             API URL：https://ai.rainyun.com/v1/chat/completions<br>
             API Key：<a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
             Model：deepseek-v4.1-flash-1214<br>
@@ -294,6 +395,12 @@
             </div>
             <form action="setting.php?action=ai_save" method="post" name="setting_ai_form" id="setting_ai_form">
                 <div class="modal-body">
+                    <p>服务商预设（可选）：</p>
+                    <div class="form-group">
+                        <select class="form-control" id="ai_provider_preset">
+                            <option value="">自定义</option>
+                        </select>
+                    </div>
                     <p>API URL：</p>
                     <div class="form-group">
                         <input type="url" class="form-control" name="ai_api_url" id="ai_api_url" value="" />
