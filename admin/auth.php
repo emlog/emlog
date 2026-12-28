@@ -13,6 +13,10 @@
 
 require_once 'globals.php';
 
+if (!User::isAdmin()) {
+    emMsg(_lang('user_group_no_permission'), './');
+}
+
 if (empty($action)) {
     include View::getAdmView('header');
     require_once(View::getAdmView('auth'));

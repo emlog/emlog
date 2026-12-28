@@ -13,6 +13,10 @@
 
 require_once 'globals.php';
 
+if (!User::isAdmin()) {
+    emMsg(_lang('user_group_no_permission'), './');
+}
+
 if (empty($action)) {
     $options_cache = $CACHE->readCache('options');
     extract($options_cache);
