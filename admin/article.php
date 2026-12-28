@@ -60,9 +60,11 @@ if (empty($action)) {
     }
 
     if ($perpage_num > 0) {
-        $perPage = $perpage_num;
-        Option::updateOption('admin_article_perpage_num', $perpage_num);
-        $CACHE->updateCache('options');
+        $perPage = min(200, $perpage_num);
+        if (User::isAdmin()) {
+            Option::updateOption('admin_article_perpage_num', $perPage);
+            $CACHE->updateCache('options');
+        }
     } else {
         $admin_article_perpage_num = Option::get('admin_article_perpage_num');
         $perPage = $admin_article_perpage_num ? $admin_article_perpage_num : 20;

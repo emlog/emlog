@@ -29,9 +29,11 @@ if (!$action) {
     $addUrl = $addUrl_0 . $addUrl_1 . $addUrl_2;
 
     if ($perpage_num > 0) {
-        $perPage = $perpage_num;
-        Option::updateOption('admin_comment_perpage_num', $perpage_num);
-        $CACHE->updateCache('options');
+        $perPage = min(200, $perpage_num);
+        if (User::isAdmin()) {
+            Option::updateOption('admin_comment_perpage_num', $perPage);
+            $CACHE->updateCache('options');
+        }
     } else {
         $admin_comment_perpage_num = Option::get('admin_comment_perpage_num');
         $perPage = $admin_comment_perpage_num ? $admin_comment_perpage_num : 20;

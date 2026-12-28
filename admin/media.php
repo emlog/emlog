@@ -32,18 +32,23 @@ if (empty($action)) {
     }
 
     if ($show === 'list' || $show === 'grid') {
-        Option::updateOption('media_show_model', $show);
-        $CACHE->updateCache('options');
-    }
-    $show = Option::get('media_show_model');
-    if ($show !== 'list' && $show !== 'grid') {
-        $show = 'grid';
+        if (User::isAdmin()) {
+            Option::updateOption('media_show_model', $show);
+            $CACHE->updateCache('options');
+        }
+    } else {
+        $show = Option::get('media_show_model');
+        if ($show !== 'list' && $show !== 'grid') {
+            $show = 'grid';
+        }
     }
 
     if ($perpage_num > 0) {
-        $perPage = $perpage_num;
-        Option::updateOption('admin_media_perpage_num', $perpage_num);
-        $CACHE->updateCache('options');
+        $perPage = min(200, $perpage_num);
+        if (User::isAdmin()) {
+            Option::updateOption('admin_media_perpage_num', $perPage);
+            $CACHE->updateCache('options');
+        }
     } else {
         $admin_article_perpage_num = Option::get('admin_media_perpage_num');
         $perPage = $admin_article_perpage_num ? $admin_article_perpage_num : 24;
