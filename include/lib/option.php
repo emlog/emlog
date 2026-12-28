@@ -10,7 +10,7 @@ class Option
 {
     const EMLOG_VERSION = 'pro 2.6.41';
     const EMLOG_DB_VERSION = 102;
-    const EMLOG_VERSION_TIMESTAMP = 1798184253;
+    const EMLOG_VERSION_TIMESTAMP = 1798184252;
     const UPLOADFILE_PATH = '../content/uploadfile/';
     const UPLOADFILE_FULL_PATH = EMLOG_ROOT . '/content/uploadfile/';
 

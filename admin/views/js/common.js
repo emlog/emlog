@@ -904,6 +904,21 @@ hooks.addAction("loaded", enableEditorColorHelper);
 hooks.addAction("page_loaded", enableEditorColorHelper);
 hooks.addAction("twitter_loaded", enableEditorColorHelper);
 
+/**
+ * 将更新记录中包含 [安全] 的条目加红展示
+ *
+ * @param {string} changes 原始更新日志内容
+ * @return {string} 处理后的 HTML
+ */
+function highlightSecurityUpdateChanges(changes) {
+    if (!changes) return '';
+    const sep = /(<br\s*\/?>|\r?\n|<\/?(?:li|p|div|ul|ol)\b[^>]*>)/i;
+    return String(changes)
+        .split(sep)
+        .map(part => (!sep.test(part) && part.includes('[安全]')) ? `<span class="text-danger">${part}</span>` : part)
+        .join('');
+}
+
 function checkUpdate() {
     const updateModal = $("#update-modal");
     const updateModalLoading = $("#update-modal-loading");
@@ -933,7 +948,7 @@ function checkUpdate() {
             rep_msg = _langJS.latest_version;
         } else if (result.code === 200) {
             rep_msg = _langJS.new_version_available + `<span class="text-danger">${result.data.version}</span> <br><br>`;
-            rep_changes = "<b>" + _langJS.update_content + "</b>:<br>" + result.data.changes;
+            rep_changes = "<b>" + _langJS.update_content + "</b>:<br>" + highlightSecurityUpdateChanges(result.data.changes);
 
             // 检查 cdn_sql 和 cdn_file 是否为空
             let sqlFile = result.data.cdn_sql || result.data.sql;
