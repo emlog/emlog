@@ -32,7 +32,7 @@ if (empty($action)) {
     }
 
     if ($show === 'list' || $show === 'grid') {
-        if (User::isAdmin()) {
+        if (User::haveEditPermission()) {
             Option::updateOption('media_show_model', $show);
             $CACHE->updateCache('options');
         }
@@ -45,7 +45,7 @@ if (empty($action)) {
 
     if ($perpage_num > 0) {
         $perPage = min(200, $perpage_num);
-        if (User::isAdmin()) {
+        if (User::haveEditPermission()) {
             Option::updateOption('admin_media_perpage_num', $perPage);
             $CACHE->updateCache('options');
         }

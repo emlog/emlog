@@ -30,7 +30,7 @@ if (!$action) {
 
     if ($perpage_num > 0) {
         $perPage = min(200, $perpage_num);
-        if (User::isAdmin()) {
+        if (User::haveEditPermission()) {
             Option::updateOption('admin_comment_perpage_num', $perPage);
             $CACHE->updateCache('options');
         }
