@@ -586,6 +586,15 @@ return [
     'support_openai_image_model' => 'Support OpenAI Protocol Image Models',
     'set_as_enabled' => 'Enable',
     'cannot_delete_enabled_model' => 'Cannot delete the currently active AI model. Please switch to another model first.',
+    'ai_provider' => 'Provider',
+    'ai_provider_custom' => 'Custom',
+    'ai_provider_rainyun' => 'RainYun',
+    'ai_provider_siliconflow' => 'SiliconFlow',
+    'ai_provider_zhipu' => 'Zhipu AI',
+    'ai_provider_aliyun_qwen' => 'Alibaba Cloud Bailian - Qwen',
+    'ai_provider_volcengine_ark' => 'Volcengine Ark (Doubao AI)',
+    'ai_provider_volcengine_doubao' => 'Volcengine - Doubao AI',
+    'ai_provider_doubao' => 'Doubao',
 
     // Blogger
     'username_tip' => 'If username is not set, please use email to login. Once set, it cannot be modified',

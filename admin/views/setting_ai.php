@@ -267,15 +267,15 @@
     function getAiProviderPresets(modelType) {
         if (modelType === 'image') {
             return [{
-                    label: '硅基流动',
+                    label: <?= json_encode(_lang('ai_provider_siliconflow'), JSON_UNESCAPED_UNICODE); ?>,
                     url: 'https://api.siliconflow.cn/v1/images/generations'
                 },
                 {
-                    label: '智谱',
+                    label: <?= json_encode(_lang('ai_provider_zhipu'), JSON_UNESCAPED_UNICODE); ?>,
                     url: 'https://open.bigmodel.cn/api/paas/v4/images/generations'
                 },
                 {
-                    label: '火山引擎 - 豆包AI',
+                    label: <?= json_encode(_lang('ai_provider_volcengine_doubao'), JSON_UNESCAPED_UNICODE); ?>,
                     url: 'https://ark.cn-beijing.volces.com/api/v3/images/generations'
                 },
                 {
@@ -285,7 +285,7 @@
             ];
         }
         return [{
-                label: '雨云',
+                label: <?= json_encode(_lang('ai_provider_rainyun'), JSON_UNESCAPED_UNICODE); ?>,
                 url: 'https://ai.rainyun.com/v1/chat/completions'
             },
             {
@@ -293,19 +293,19 @@
                 url: 'https://api.deepseek.com/v1/chat/completions'
             },
             {
-                label: '硅基流动',
+                label: <?= json_encode(_lang('ai_provider_siliconflow'), JSON_UNESCAPED_UNICODE); ?>,
                 url: 'https://api.siliconflow.cn/v1/chat/completions'
             },
             {
-                label: '智谱',
+                label: <?= json_encode(_lang('ai_provider_zhipu'), JSON_UNESCAPED_UNICODE); ?>,
                 url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions'
             },
             {
-                label: '阿里百炼 - 通义大模型',
+                label: <?= json_encode(_lang('ai_provider_aliyun_qwen'), JSON_UNESCAPED_UNICODE); ?>,
                 url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
             },
             {
-                label: '火山引擎 - 火山方舟（豆包AI）',
+                label: <?= json_encode(_lang('ai_provider_volcengine_ark'), JSON_UNESCAPED_UNICODE); ?>,
                 url: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions'
             }
         ];
@@ -321,7 +321,7 @@
         $select.empty();
         $select.append($('<option>', {
             value: '',
-            text: '自定义'
+            text: <?= json_encode(_lang('ai_provider_custom'), JSON_UNESCAPED_UNICODE); ?>
         }));
         for (var i = 0; i < presets.length; i++) {
             $select.append($('<option>', {
@@ -351,7 +351,7 @@
     // 获取文本对话模型示例配置
     function getChatModelExamples() {
         return `
-            <a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank">雨云</a><br>
+            <a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank"><?= _lang('ai_provider_rainyun'); ?></a><br>
             API URL：https://ai.rainyun.com/v1/chat/completions<br>
             API Key：<a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
             Model：deepseek-v4.1-flash-1214<br>
@@ -368,12 +368,12 @@
     // 获取图像生成模型示例配置
     function getImageModelExamples() {
         return `
-            <a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a><br>
+            <a href="https://cloud.siliconflow.cn/" target="_blank"><?= _lang('ai_provider_siliconflow'); ?></a><br>
             API URL：https://api.siliconflow.cn/v1/images/generations<br>
             API Key：<a href="https://cloud.siliconflow.cn/me/account/ak" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
             Model：Kwai-Kolors/Kolors<br>
             <hr>
-            <a href="https://console.volcengine.com/auth/login?redirectURI=%2Fark" target="_blank">豆包</a><br>
+            <a href="https://console.volcengine.com/auth/login?redirectURI=%2Fark" target="_blank"><?= _lang('ai_provider_doubao'); ?></a><br>
             API URL：https://ark.cn-beijing.volces.com/api/v3/images/generations<br>
             API Key：<a href="https://console.volcengine.com/auth/login?redirectURI=%2Fark" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
             Model：doubao-seedream-3-0-t2i-250415<br>
@@ -395,10 +395,10 @@
             </div>
             <form action="setting.php?action=ai_save" method="post" name="setting_ai_form" id="setting_ai_form">
                 <div class="modal-body">
-                    <p>服务商预设（可选）：</p>
+                    <p><?= _lang('ai_provider'); ?>：</p>
                     <div class="form-group">
                         <select class="form-control" id="ai_provider_preset">
-                            <option value="">自定义</option>
+                            <option value=""><?= _lang('ai_provider_custom'); ?></option>
                         </select>
                     </div>
                     <p>API URL：</p>

@@ -586,6 +586,15 @@ return [
     'support_openai_image_model' => '支持 OpenAI 协议的图像生成模型',
     'set_as_enabled' => '启用',
     'cannot_delete_enabled_model' => '不能删除正在启用的模型，请先启用其他模型',
+    'ai_provider' => '服务商',
+    'ai_provider_custom' => '自定义',
+    'ai_provider_rainyun' => '雨云',
+    'ai_provider_siliconflow' => '硅基流动',
+    'ai_provider_zhipu' => '智谱',
+    'ai_provider_aliyun_qwen' => '阿里百炼 - 通义大模型',
+    'ai_provider_volcengine_ark' => '火山引擎 - 火山方舟（豆包AI）',
+    'ai_provider_volcengine_doubao' => '火山引擎 - 豆包AI',
+    'ai_provider_doubao' => '豆包',
 
     // Blogger
     'username_tip' => '未设置用户名时，请使用邮箱登录，设置后不可更改',
