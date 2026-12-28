@@ -298,6 +298,7 @@ return [
     'email_code' => 'Email Verification Code',
     'send_email_code' => 'Send Email Code',
     'email_code_sent' => 'Verification code sent to your email. Please check.',
+    'reset_mail_sent_tip' => 'If this email is registered, a verification code will be sent to your inbox.',
     'email_code_error' => 'Invalid email verification code',
     'email_code_send_failed' => 'Failed to send verification code. Please check email settings.',
     'captcha_error' => 'Verification code error',

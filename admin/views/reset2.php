@@ -36,15 +36,11 @@
         </div>
     </div>
 </div>
-</body>
-
-</html>
 <script>
     $(function() {
         setTimeout(hideActived, 6000);
-        $('#checkcode').click(function() {
-            var timestamp = new Date().getTime();
-            $(this).attr("src", "../include/lib/checkcode.php?" + timestamp);
-        });
     });
 </script>
+</body>
+
+</html>

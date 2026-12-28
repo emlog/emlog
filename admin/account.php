@@ -491,16 +491,29 @@ if ($action == 'doreset') {
         }
         FlashMsg::redirectAccount('reset', 'error_mail');
     }
+    if (!isset($_SESSION)) {
+        session_start();
+    }
+    if (isset($_SESSION['reset_mail_send_time']) && time() - (int)$_SESSION['reset_mail_send_time'] < 60) {
+        if ($resp === 'json') {
+            Output::error(_lang('send_code_too_frequent'));
+        }
+        FlashMsg::redirectAccount('reset', 'err_too_frequent');
+    }
+
     $userData = $User_Model->getUserDataByEmail($mail);
     if (!$userData || empty($userData['email']) || strtolower($userData['email']) !== strtolower($mail)) {
+        // 统一返回成功提示并记录冷却时间，避免泄露邮箱是否已注册
+        $_SESSION['reset_mail_send_time'] = time();
         if ($resp === 'json') {
-            Output::error(_lang('reg_email_error'));
+            Output::ok();
         }
-        FlashMsg::redirectAccount('reset', 'error_mail');
+        FlashMsg::redirectAccount('reset2', 'succ_mail');
     }
 
     $ret = Notice::sendResetMailCode($userData['email'], (int)$userData['uid']);
     if ($ret) {
+        $_SESSION['reset_mail_send_time'] = time();
         if ($resp === 'json') {
             Output::ok();
         }

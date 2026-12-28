@@ -558,6 +558,7 @@ class FlashMsg
             'error_mail' => array('type' => 'danger', 'text' => _lang('reg_email_error')),
             'error_sendmail' => array('type' => 'danger', 'text' => _lang('email_code_send_failed')),
             'err_ckcode' => array('type' => 'danger', 'text' => _lang('captcha_error')),
+            'err_too_frequent' => array('type' => 'danger', 'text' => _lang('send_code_too_frequent')),
         );
         return self::renderAlertsByMap($sessionKey, $alertMap);
     }
@@ -571,7 +572,7 @@ class FlashMsg
     public static function renderReset2Alerts($sessionKey = 'account_reset2_flash_messages')
     {
         $alertMap = array(
-            'succ_mail' => array('type' => 'success', 'text' => _lang('email_code_sent')),
+            'succ_mail' => array('type' => 'success', 'text' => _lang('reset_mail_sent_tip')),
             'err_mail_code' => array('type' => 'danger', 'text' => _lang('email_code_error')),
             'error_pwd_len' => array('type' => 'danger', 'text' => _lang('password_min_length')),
             'error_pwd2' => array('type' => 'danger', 'text' => _lang('password_inconsistent')),

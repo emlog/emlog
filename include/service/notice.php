@@ -75,6 +75,9 @@ class Notice
         if (!isset($_SESSION)) {
             session_start();
         }
+        if (isset($_SESSION['reset_mail_send_time']) && time() - (int)$_SESSION['reset_mail_send_time'] < 60) {
+            return false;
+        }
         $randCode = getRandStr(6, false, true);
         $uid = (int)$uid;
         if ($uid <= 0) {
@@ -88,7 +91,11 @@ class Notice
 
         $title = _lang('notice_reset_mail_code_title');
         $content = self::buildMailCodeContent($randCode);
-        return self::sendMail($mail, $title, $content);
+        $sent = self::sendMail($mail, $title, $content);
+        if ($sent) {
+            $_SESSION['reset_mail_send_time'] = time();
+        }
+        return $sent;
     }
 
     /**

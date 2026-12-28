@@ -298,6 +298,7 @@ return [
     'email_code' => '邮件验证码',
     'send_email_code' => '发送验证码',
     'email_code_sent' => '邮件验证码已发送到你的邮箱，请查收后填写',
+    'reset_mail_sent_tip' => '若该邮箱已注册，验证码将发送至你的邮箱，请查收后填写',
     'email_code_error' => '邮件验证码错误',
     'email_code_send_failed' => '邮件验证码发送失败，请检查邮件服务设置',
     'captcha_error' => '验证码错误',
