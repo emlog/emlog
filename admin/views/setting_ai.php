@@ -250,9 +250,14 @@
     // 获取文本对话模型示例配置
     function getChatModelExamples() {
         return `
+            <a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank">RainYun</a><br>
+            API URL：https://ai.rainyun.com/v1/chat/completions<br>
+            API Key：<a href="https://www.rainyun.com/ai/MzI2NDkz_" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
+            Model：deepseek-v4.1-flash-1214<br>
+            <hr>
             <a href="https://www.deepseek.com/" target="_blank">DeepSeek</a><br>
             API URL：https://api.deepseek.com/v1/chat/completions<br>
-            API Key：<a href="https://platform.deepseek.com/api_keys" target="_blank"><?= _lang('generate_api_key'); ?></a>，格式如：sk-****<br>
+            API Key：<a href="https://platform.deepseek.com/api_keys" target="_blank"><?= _lang('generate_api_key'); ?></a><br>
             Model：deepseek-flash<br>
             <hr>
             <?= _lang('support_openai_model'); ?>，<a href="https://www.emlog.net/docs/ai/ai_emlog" target="_blank"><?= _lang('more_ai_models'); ?></a><br>

@@ -118,6 +118,44 @@ class User
     }
 
     /**
+     * 校验找回密码邮件验证码（使用独立 Session 键并校验有效期与绑定信息）
+     *
+     * @param string $mail_code 验证码
+     * @return bool
+     */
+    static function checkResetMailCode($mail_code)
+    {
+        if (!isset($_SESSION)) {
+            session_start();
+        }
+        $session_code = isset($_SESSION['reset_mail_code']) ? $_SESSION['reset_mail_code'] : '';
+        $session_mail = isset($_SESSION['reset_mail']) ? $_SESSION['reset_mail'] : '';
+        $session_time = isset($_SESSION['reset_mail_time']) ? (int)$_SESSION['reset_mail_time'] : 0;
+        $session_uid = isset($_SESSION['reset_uid']) ? (int)$_SESSION['reset_uid'] : 0;
+
+        // 验证码单次校验即失效，防止暴力枚举
+        unset($_SESSION['reset_mail_code']);
+
+        // 验证码有效期为 15 分钟
+        if ($session_time <= 0 || time() - $session_time > 900) {
+            unset($_SESSION['reset_uid'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
+            return false;
+        }
+
+        if (empty($mail_code) || empty($session_code) || empty($session_mail) || $session_uid <= 0) {
+            unset($_SESSION['reset_uid'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
+            return false;
+        }
+
+        if (!hash_equals($session_code, $mail_code)) {
+            unset($_SESSION['reset_uid'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * 校验登录邮箱验证码
      *
      * @param string $mail 邮箱地址

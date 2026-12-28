@@ -27,6 +27,7 @@ class Notice
         $randCode = getRandStr(6, false, true);
         $_SESSION['mail_code'] = $randCode;
         $_SESSION['mail'] = $mail;
+        unset($_SESSION['reset_uid'], $_SESSION['reset_mail_code'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
 
         $title = _lang('notice_reg_mail_code_title');
         $content = self::buildMailCodeContent($randCode);
@@ -50,6 +51,7 @@ class Notice
         $randCode = getRandStr(6, false, true);
         $_SESSION['mail_code'] = $randCode;
         $_SESSION['mail'] = $mail;
+        unset($_SESSION['reset_uid'], $_SESSION['reset_mail_code'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
 
         $title = _lang('notice_verify_mail_code_title');
         $content = self::buildMailCodeContent($randCode);
@@ -72,14 +74,15 @@ class Notice
             session_start();
         }
         $randCode = getRandStr(6, false, true);
-        $_SESSION['mail_code'] = $randCode;
-        $_SESSION['mail'] = $mail;
         $uid = (int)$uid;
-        if ($uid > 0) {
-            $_SESSION['reset_uid'] = $uid;
-        } else {
-            unset($_SESSION['reset_uid']);
+        if ($uid <= 0) {
+            unset($_SESSION['reset_uid'], $_SESSION['reset_mail_code'], $_SESSION['reset_mail'], $_SESSION['reset_mail_time']);
+            return false;
         }
+        $_SESSION['reset_mail_code'] = $randCode;
+        $_SESSION['reset_mail'] = $mail;
+        $_SESSION['reset_mail_time'] = time();
+        $_SESSION['reset_uid'] = $uid;
 
         $title = _lang('notice_reset_mail_code_title');
         $content = self::buildMailCodeContent($randCode);
